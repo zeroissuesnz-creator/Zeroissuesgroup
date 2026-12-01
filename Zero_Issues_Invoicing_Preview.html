@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Zero Issues Invoicing</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f3;color:#192822;font:15px system-ui,sans-serif}header{background:#162c24;color:white;padding:20px max(20px,calc((100vw - 1200px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header strong{font-size:20px}header small{color:#bfdbcf}main{max-width:1240px;margin:auto;padding:28px 20px}h1,h2,p{margin:0 0 14px}h1{font-size:clamp(28px,5vw,42px);letter-spacing:-.045em}h2{font-size:17px}small,.muted{color:#53645c}nav,.actions{display:flex;gap:8px;flex-wrap:wrap}button{cursor:pointer;font:inherit;font-weight:650;padding:9px 13px;border:1px solid #c7d3cb;background:white;color:#19382a;border-radius:8px}button:hover{background:#e4f1e8}button:disabled{opacity:.5;cursor:default}.primary,nav [aria-current=true]{background:#226344;color:#fff;border-color:#226344}.primary:hover,nav [aria-current=true]:hover{background:#194c34}.layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:20px}.card{background:white;border:1px solid #d9e1dc;border-radius:14px;padding:19px;margin-bottom:14px;min-width:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.wide{grid-column:1/-1}label{display:grid;gap:5px;font-weight:600;font-size:13px}input,select,textarea{width:100%;min-width:0;padding:9px;border:1px solid #b9c7be;border-radius:7px;background:white;color:inherit;font:inherit}textarea{resize:vertical}input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #458d67;outline-offset:2px}.line{display:grid;grid-template-columns:minmax(115px,2fr) repeat(3,minmax(65px,1fr)) auto;gap:7px;align-items:end;margin-bottom:10px}.line select{grid-column:1/-1}.paper{overflow-wrap:anywhere}.paper h2{font-size:26px}.paper p{white-space:pre-wrap}.paper-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.summary{margin-left:auto;max-width:295px;margin-top:14px}.summary div{display:flex;justify-content:space-between;gap:8px;padding:6px 0}.summary .total{border-top:1px solid #c7d3cb;font-weight:800}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:left;padding:10px 7px;border-bottom:1px solid #e0e7e2;vertical-align:top}td.money,th.money{text-align:right;white-space:nowrap}.notice{color:#275940;margin:10px 0;min-height:1.4em}.notice.error{color:#9c2424}details summary{cursor:pointer;font-weight:700}details .grid{margin-top:12px}[hidden]{display:none!important}@media(max-width:880px){.layout{grid-template-columns:1fr}}@media(max-width:510px){main{padding:18px 12px}.card{padding:12px}.line{grid-template-columns:repeat(3,minmax(0,1fr)) auto}.line label:first-child{grid-column:1/-1}}@media print{body{background:white;color:black}header,.screen,.editor,#records,#settings{display:none!important}main,.layout{display:block;margin:0;padding:0;max-width:none}#compose{display:block!important}.paper{display:block!important;border:0;box-shadow:none;padding:0}.paper tr{break-inside:avoid}.summary{break-inside:avoid}thead{display:table-header-group}}
+</style>
+<header><strong>Zero Issues Invoicing</strong><small>Private invoicing preview</small></header>
+<main>
+<section id="authPanel" class="card screen" aria-labelledby="authTitle">
+<h1 id="authTitle">Sign in to invoice</h1>
+<form id="signInForm">
+<label>Email address<input id="email" type="email" autocomplete="email" required></label>
+<p class="muted" style="margin-top:12px">Use your invited test email address.</p>
+<button class="primary" id="sendLink" type="submit">Email me a sign-in link</button>
+</form>
+<p id="authStatus" class="notice" role="status"></p>
+<div class="actions"><button id="retryLoad" hidden>Retry loading records</button><button id="authSignOut" hidden>Sign out</button></div>
+</section>
+<div id="workspace" hidden>
+<div class="screen actions" style="justify-content:space-between;align-items:center;margin-bottom:12px"><small id="signedInEmail"></small><button id="signOut">Sign out</button></div>
+<div id="workspaceBody">
+<section class="screen">
+<h1>Invoices</h1>
+<div class="actions" style="margin-bottom:12px"><button class="primary" id="newAtTop">+ New invoice</button></div>
+<nav aria-label="Invoicing workspace"><button data-tab="compose" aria-current="true">Invoice editor</button><button data-tab="records">Invoice history</button><button data-tab="settings">Business settings</button></nav>
+<p id="status" class="notice" role="status"></p>
+</section>
+<section id="compose">
+<div class="layout">
+<form id="invoiceForm" class="editor">
+<div class="card"><h2>Invoice details</h2><div class="grid">
+<label>Invoice number<input id="number" required maxlength="60"></label>
+<label>Currency<input id="currency" list="currencies" required maxlength="3" pattern="[A-Za-z]{3}" title="Three-letter currency code"></label>
+<label>Issue date<input id="issued" type="date" required></label>
+<label>Due date<input id="due" type="date" required></label>
+<label>Tax jurisdiction<select id="jurisdiction"></select></label>
+<label>Price entry<select id="pricing"><option value="exclusive">Tax exclusive</option><option value="inclusive">Tax inclusive</option></select></label>
+<label>Document title<input id="title" required maxlength="80"></label>
+<label>Tax label<input id="taxLabel" required maxlength="30"></label>
+</div></div>
+<div class="card"><h2>Customer</h2><div class="grid">
+<label class="wide">Use saved customer<select id="customerPicker"><option value="">Choose a customer</option></select></label>
+<label>Name<input id="customerName" required maxlength="160"></label>
+<label>Email<input id="customerEmail" type="email"></label>
+<label>Country or territory<select id="customerCountry"></select></label>
+<label>Tax registration number<input id="customerTax"></label>
+<label class="wide">Billing address<textarea id="customerAddress" rows="2"></textarea></label>
+<div class="wide"><button id="saveCustomer" type="button">Save customer</button></div>
+</div></div>
+<div class="card"><h2>Line items</h2><p class="muted">Set each line’s tax rate and treatment for the selected jurisdiction.</p><div id="lines"></div><button id="addLine" type="button">+ Add line</button></div>
+<div class="card"><h2>Notes and payment instructions</h2><label>Shown on the invoice<textarea id="notes" rows="3"></textarea></label></div>
+<div class="actions"><button class="primary" type="submit">Save invoice</button><button id="print" type="button">Print / Save PDF</button><button id="newInvoice" type="button">New invoice</button></div>
+</form>
+<article id="paper" class="card paper scroll" aria-label="Invoice preview"></article>
+</div>
+</section>
+<section id="records" hidden>
+<div class="card"><h2>Saved invoices</h2><div class="actions"><button id="newFromHistory">New invoice</button><button id="csv">Export invoice register</button></div><div class="scroll" id="invoiceList"></div></div>
+<div class="card" id="paymentCard" hidden><h2>Record a payment</h2><form id="paymentForm" class="grid"><p class="wide" id="paymentSummary"></p><label>Payment date<input id="payDate" type="date" required></label><label>Amount<input id="payAmount" type="number" required></label><label class="wide">Reference<input id="payRef" maxlength="140"></label><div class="wide"><button type="submit" class="primary">Record payment</button> <button id="closePayment" type="button">Close</button></div></form><div class="scroll" id="paymentHistory"></div></div>
+</section>
+<section id="settings" hidden>
+<form id="settingsForm" class="card">
+<h2>Business details and invoice defaults</h2>
+<div class="grid">
+<label>Business name<input id="businessName" required></label>
+<label>Business email<input id="businessEmail" type="email"></label>
+<label>Business country or territory<select id="businessCountry"></select></label>
+<label>Tax registration number<input id="businessTax"></label>
+<label class="wide">Business address<textarea id="businessAddress" rows="2"></textarea></label>
+<label>Default currency<input id="defaultCurrency" list="currencies" required maxlength="3" pattern="[A-Za-z]{3}"></label>
+<label>Default tax label<input id="defaultTaxLabel" required maxlength="30"></label>
+<label>Default tax rate (%)<input id="defaultRate" type="number" min="0" max="100" step="0.0001" required></label>
+<label>Payment terms (days)<input id="terms" type="number" min="0" max="365" step="1" required></label>
+<label class="wide">Default payment instructions<textarea id="defaultNotes" rows="3"></textarea></label>
+</div>
+<p class="muted" style="margin-top:12px">Country selection offers optional rate presets for New Zealand, Australia and the United Kingdom. Confirm tax treatment before invoicing. For other jurisdictions, enter the applicable local tax label and rate.</p>
+<div class="actions"><button class="primary" type="submit">Save business settings</button><button id="applyPreset" type="button">Apply country preset</button></div>
+</form>
+<div class="card"><h2>Data export</h2><button id="backup">Download a copy of my data</button></div>
+</section>
+<datalist id="currencies"></datalist>
+</div>
+</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const regions = ["AD", "AE", "AF", "AG", "AI", "AL", "AM", "AO", "AQ", "AR", "AS", "AT", "AU", "AW", "AX", "AZ", "BA", "BB", "BD", "BE", "BF", "BG", "BH", "BI", "BJ", "BL", "BM", "BN", "BO", "BQ", "BR", "BS", "BT", "BV", "BW", "BY", "BZ", "CA", "CC", "CD", "CF", "CG", "CH", "CI", "CK", "CL", "CM", "CN", "CO", "CR", "CU", "CV", "CW", "CX", "CY", "CZ", "DE", "DJ", "DK", "DM", "DO", "DZ", "EC", "EE", "EG", "EH", "ER", "ES", "ET", "FI", "FJ", "FK", "FM", "FO", "FR", "GA", "GB", "GD", "GE", "GF", "GG", "GH", "GI", "GL", "GM", "GN", "GP", "GQ", "GR", "GS", "GT", "GU", "GW", "GY", "HK", "HM", "HN", "HR", "HT", "HU", "ID", "IE", "IL", "IM", "IN", "IO", "IQ", "IR", "IS", "IT", "JE", "JM", "JO", "JP", "KE", "KG", "KH", "KI", "KM", "KN", "KP", "KR", "KW", "KY", "KZ", "LA", "LB", "LC", "LI", "LK", "LR", "LS", "LT", "LU", "LV", "LY", "MA", "MC", "MD", "ME", "MF", "MG", "MH", "MK", "ML", "MM", "MN", "MO", "MP", "MQ", "MR", "MS", "MT", "MU", "MV", "MW", "MX", "MY", "MZ", "NA", "NC", "NE", "NF", "NG", "NI", "NL", "NO", "NP", "NR", "NU", "NZ", "OM", "PA", "PE", "PF", "PG", "PH", "PK", "PL", "PM", "PN", "PR", "PS", "PT", "PW", "PY", "QA", "RE", "RO", "RS", "RU", "RW", "SA", "SB", "SC", "SD", "SE", "SG", "SH", "SI", "SJ", "SK", "SL", "SM", "SN", "SO", "SR", "SS", "ST", "SV", "SX", "SY", "SZ", "TC", "TD", "TF", "TG", "TH", "TJ", "TK", "TL", "TM", "TN", "TO", "TR", "TT", "TV", "TW", "TZ", "UA", "UG", "UM", "US", "UY", "UZ", "VA", "VC", "VE", "VG", "VI", "VN", "VU", "WF", "WS", "XK", "YE", "YT", "ZA", "ZM", "ZW"];
+const regionNames = new Intl.DisplayNames(['en'], {type:'region'});
+const currencyNames = new Intl.DisplayNames(['en'], {type:'currency'});
+const currencies = Intl.supportedValuesOf('currency');
+const preset = {NZ:['NZD','GST',15],AU:['AUD','GST',10],GB:['GBP','VAT',20]};
+const defaults = {businessName:'',businessEmail:'',businessCountry:'NZ',businessTax:'',businessAddress:'',defaultCurrency:'NZD',defaultTaxLabel:'GST',defaultRate:0,terms:7,defaultNotes:''};
+const settingsFields = Object.keys(defaults);
+const invoiceFields = ['number','currency','issued','due','jurisdiction','pricing','title','taxLabel','customerName','customerEmail','customerCountry','customerTax','customerAddress','notes'];
+const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const blank = () => ({version:1,settings:{...defaults},customers:[],invoices:[],sequence:1});
+const emptyLine = rate => ({description:'',quantity:'1',price:'0',rate:String(rate),treatment:'Taxable'});
+const uid = () => globalThis.crypto?.randomUUID?.() ?? Date.now().toString(36)+Math.random().toString(36).slice(2);
+let state = blank(), editing = null, lineItems = [], draftSeller = {}, paymentInvoice = null, baseline = '';
+let activeCustomer = '';
+function message(text, error=false) { $('status').textContent=text; $('status').classList.toggle('error',error); }
+let account = null, readyAccount = null, loadingAccount = null, busy = false;
+const client = window.supabase?.createClient(
+  'https://zbefujcnvjcvcmplxokz.supabase.co',
+  'sb_publishable_APTmp9kmFnZt6Yd1uMGCTg_mejRc9qm',
+  {auth:{flowType:'pkce',storageKey:'zero-issues-preview-auth'}}
+);
+const authMessage = text => { $('authStatus').textContent=text; };
+function requireSuccess(response) {
+  if(response.error) throw response.error;
+  return response.data;
+}
+function invoiceSequence(invoices) {
+  return invoices.reduce((sequence,invoice)=>{
+    const match=/^INV-(\d+)$/i.exec(invoice.number);
+    const next=match ? Number(match[1])+1 : 1;
+    return Number.isSafeInteger(next) ? Math.max(sequence,next) : sequence;
+  },1);
+}
+async function listRows(table,fields,userId) {
+  const rows=[];
+  for(let offset=0;;offset+=500) {
+    const batch=requireSuccess(await client.from(table).select(fields).eq('user_id',userId).order('created_at').order('id').range(offset,offset+499));
+    rows.push(...batch);
+    if(batch.length<500) return rows;
+  }
+}
+async function loadAccount(session) {
+  const id=session?.user.id??null;
+  if(id && (readyAccount===id||loadingAccount===id)) return;
+  account=id; readyAccount=null; loadingAccount=id;
+  $('workspace').hidden=true; $('authPanel').hidden=false;
+  $('signInForm').hidden=Boolean(id);
+  $('authSignOut').hidden=!id;
+  $('retryLoad').hidden=true;
+  if(!id) {
+    state=blank(); paymentInvoice=null; $('paymentCard').hidden=true;
+    resetInvoice(); $('invoiceList').replaceChildren();
+    return;
+  }
+  authMessage('Loading your invoices…');
+  try {
+    const [profile,customers,invoices]=await Promise.all([
+      client.from('invoicing_profiles').select('settings').eq('user_id',id).maybeSingle().then(requireSuccess),
+      listRows('invoicing_customers','id,details',id),
+      listRows('invoicing_invoices','id,number,document',id)
+    ]);
+    if(account!==id) return;
+    const records=invoices.map(row=>({...row.document,id:row.id,number:row.number}));
+    state={version:1,settings:{...defaults,...profile?.settings},customers:customers.map(row=>({...row.details,id:row.id})),invoices:records,sequence:invoiceSequence(records)};
+    readyAccount=id; paymentInvoice=null; $('paymentCard').hidden=true;
+    resetInvoice(); show('compose'); message('');
+    $('signedInEmail').textContent=session.user.email??'';
+    $('workspace').hidden=false; $('authPanel').hidden=true;
+  } catch {
+    if(account===id) {
+      authMessage('Could not load your records. Try again before entering invoice details.');
+      $('retryLoad').hidden=false;
+    }
+  } finally {
+    if(loadingAccount===id) loadingAccount=null;
+  }
+}
+async function persist(next) {
+  const id=readyAccount;
+  if(busy||!id||account!==id) return false;
+  busy=true; $('workspaceBody').inert=true; $('signOut').disabled=true;
+  message('Saving…');
+  try {
+    if(next.settings!==state.settings) {
+      requireSuccess(await client.from('invoicing_profiles').upsert({user_id:id,settings:next.settings}));
+    } else {
+      const isInvoice=next.invoices!==state.invoices;
+      const table=isInvoice?'invoicing_invoices':'invoicing_customers';
+      const previous=isInvoice?state.invoices:state.customers;
+      const row=(isInvoice?next.invoices:next.customers).find(item=>!previous.includes(item));
+      if(!row) throw new Error('No changed record');
+      const existing=previous.find(item=>item.id===row.id);
+      const payload=item=>{
+        const {id:rowId,...details}=item;
+        if(!isInvoice) return {details};
+        const {number,...document}=details;
+        return {number,document};
+      };
+      if(existing) {
+        const field=isInvoice?'document':'details';
+        let query=client.from(table).update(payload(row)).eq('user_id',id).eq('id',row.id)
+          .eq(field,JSON.stringify(payload(existing)[field]));
+        if(isInvoice) query=query.eq('number',existing.number);
+        const updated=requireSuccess(await query.select('id').maybeSingle());
+        if(!updated) {
+          message('This record changed on another device. Copy your unsaved edits, then reload and try again.',true);
+          return false;
+        }
+      } else {
+        requireSuccess(await client.from(table).insert({id:row.id,user_id:id,...payload(row)}));
+      }
+    }
+    if(account!==id||readyAccount!==id) return false;
+    state=next; return true;
+  } catch(error) {
+    if(account===id) message(error.code==='23505'?'That invoice number is already in use. Choose another number or reload.':'Could not save to Supabase. Your edits are still here.',true);
+    return false;
+  } finally {
+    busy=false; $('workspaceBody').inert=false; $('signOut').disabled=false;
+  }
+}
+async function signOut() {
+  if(busy) return;
+  if(readyAccount&&fingerprint()!==baseline&&!confirm('Sign out and discard unsaved invoice edits?')) return;
+  const {error}=await client.auth.signOut({scope:'local'});
+  if(error) {
+    if(readyAccount) message('Could not sign out. Try again.',true);
+    else authMessage('Could not sign out. Try again.');
+    return;
+  }
+  authMessage('Signed out.');
+  await loadAccount(null);
+}
+$('signOut').onclick=signOut;
+$('authSignOut').onclick=signOut;
+$('retryLoad').onclick=async()=>{
+  const {data,error}=await client.auth.getSession();
+  if(error) authMessage('Could not check your session. Reload and try again.');
+  else await loadAccount(data.session);
+};
+$('signInForm').onsubmit=async event=>{
+  event.preventDefault();
+  const button=$('sendLink');
+  button.disabled=true;
+  try {
+    const redirect=new URL(location.pathname,location.origin).href;
+    const {error}=await client.auth.signInWithOtp({email:$('email').value.trim(),options:{emailRedirectTo:redirect,shouldCreateUser:false}});
+    if(error) authMessage('Could not send a sign-in link. Use an invited test email address and try again.');
+    else authMessage('Check your email and open the link in this browser on the same device.');
+  } catch { authMessage('Could not connect. Check your connection and try again.'); }
+  finally {button.disabled=false;}
+};
+function startAuth() {
+  if(!client) {
+    $('sendLink').disabled=true;
+    authMessage('The sign-in service could not load. Reload to retry.');
+    return;
+  }
+  const callbackError=new URLSearchParams(location.search).get('error')??new URLSearchParams(location.hash.slice(1)).get('error');
+  if(callbackError) authMessage('This sign-in link is unavailable or expired. Request a fresh link on this device.');
+  client.auth.onAuthStateChange((event,session)=>setTimeout(()=>loadAccount(session),0));
+}
+function localDate(offset=0) {
+  const d=new Date(); d.setDate(d.getDate()+offset);
+  return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+}
+function readFields(fields) { return Object.fromEntries(fields.map(id=>[id,$(id).value.trim()])); }
+function putFields(fields, value) { fields.forEach(id=>$(id).value=value[id]??''); }
+function region(code) { return regions.includes(code) ? regionNames.of(code) : ''; }
+const countryOptions = '<option value="">Select country or territory</option>'+regions.map(code=>[code,region(code)]).sort((a,b)=>a[1].localeCompare(b[1])).map(([code,name])=>'<option value="'+code+'">'+esc(name)+'</option>').join('');
+for (const id of ['customerCountry','businessCountry','jurisdiction']) $(id).innerHTML=countryOptions;
+$('currencies').innerHTML=currencies.map(code=>'<option value="'+code+'">'+esc(currencyNames.of(code))+'</option>').join('');
+function currencyCode(code) { return /^[A-Z]{3}$/.test(code) ? code : 'NZD'; }
+function moneyFormatter(code) { return new Intl.NumberFormat('en',{style:'currency',currency:currencyCode(code),currencyDisplay:'code'}); }
+function factor(code) { return 10 ** moneyFormatter(code).resolvedOptions().maximumFractionDigits; }
+function money(amount,code) { return moneyFormatter(code).format(amount/factor(code)); }
+function rounding(value) { return Math.round(value+Number.EPSILON*Math.max(1,Math.abs(value))); }
+function amounts(line,inv) {
+  const rate=line.treatment==='Taxable' ? Number(line.rate)/100 : 0;
+  const entry=rounding(Number(line.quantity)*Number(line.price)*factor(inv.currency));
+  const tax=rounding(inv.pricing==='inclusive' ? entry*rate/(1+rate) : entry*rate);
+  const net=inv.pricing==='inclusive' ? entry-tax : entry;
+  return {net,tax,total:net+tax};
+}
+function totals(inv) {
+  const sum={net:0,tax:0,total:0,paid:0,balance:0};
+  for(const line of inv.lines) { const a=amounts(line,inv); sum.net+=a.net; sum.tax+=a.tax; sum.total+=a.total; }
+  sum.paid=(inv.payments??[]).reduce((n,p)=>n+p.amount,0);
+  sum.balance=sum.total-sum.paid;
+  return sum;
+}
+function collect() {
+  const values=readFields(invoiceFields);
+  values.currency=values.currency.toUpperCase();
+  return {...values,id:editing,seller:draftSeller,lines:lineItems.map(item=>({...item})),payments:state.invoices.find(i=>i.id===editing)?.payments??[]};
+}
+function fingerprint() { return JSON.stringify(collect()); }
+function show(tab) {
+  ['compose','records','settings'].forEach(id=>$(id).hidden=id!==tab);
+  document.querySelectorAll('[data-tab]').forEach(btn=>btn.setAttribute('aria-current',String(btn.dataset.tab===tab)));
+  if(tab==='records') renderRecords();
+  if(tab==='settings') putFields(settingsFields,state.settings);
+}
+document.querySelectorAll('[data-tab]').forEach(button=>button.onclick=()=>show(button.dataset.tab));
+function resetInvoice() {
+  editing=null; activeCustomer='';
+  const s=state.settings;
+  draftSeller={...s};
+  let sequence=state.sequence;
+  while(state.invoices.some(i=>i.number.toLowerCase()===('INV-'+String(sequence).padStart(4,'0')).toLowerCase())) sequence++;
+  putFields(invoiceFields,{number:'INV-'+String(sequence).padStart(4,'0'),currency:s.defaultCurrency,issued:localDate(),due:localDate(Number(s.terms)),jurisdiction:s.businessCountry,pricing:'exclusive',title:'Invoice',taxLabel:s.defaultTaxLabel,notes:s.defaultNotes,customerCountry:s.businessCountry});
+  lineItems=[emptyLine(s.defaultRate)];
+  renderLines(); renderCustomers(); renderPaper(); baseline=fingerprint();
+}
+function newInvoice() {
+  if(fingerprint()!==baseline&&!confirm('Discard unsaved invoice changes?')) return;
+  resetInvoice(); show('compose'); message('');
+}
+$('newInvoice').onclick=newInvoice;
+$('newAtTop').onclick=newInvoice;
+$('newFromHistory').onclick=newInvoice;
+function renderCustomers() {
+  $('customerPicker').innerHTML='<option value="">Choose a customer</option>'+state.customers.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.customerName)+'</option>').join('');
+  $('customerPicker').value=activeCustomer;
+}
+const customerFields=['customerName','customerEmail','customerCountry','customerTax','customerAddress'];
+$('customerPicker').onchange=event=>{
+  activeCustomer=event.target.value;
+  const c=state.customers.find(item=>item.id===activeCustomer);
+  if(c) putFields(customerFields,c);
+  renderPaper();
+};
+$('saveCustomer').onclick=async ()=>{
+  const c=readFields(customerFields);
+  if(!c.customerName||!$('customerEmail').reportValidity()) { message('Enter a customer name and a valid email if provided.',true); return; }
+  const existing=state.customers.find(item=>item.id===activeCustomer);
+  c.id=existing?.id??uid();
+  const customers=existing ? state.customers.map(item=>item.id===c.id?c:item) : [...state.customers,c];
+  if(await persist({...state,customers})) { activeCustomer=c.id; renderCustomers(); message('Customer saved.'); }
+};
+const treatments=['Taxable','Zero-rated','Exempt','Out of scope'];
+function renderLines() {
+  $('lines').innerHTML=lineItems.map((line,index)=>`<div class="line" data-index="${index}">
+<label>Description<input required data-field="description" value="${esc(line.description)}"></label>
+<label>Qty<input required type="number" min="0.0001" max="1000000" step="0.0001" data-field="quantity" value="${esc(line.quantity)}"></label>
+<label>Unit price<input required type="number" min="0" max="1000000000" step="0.0001" data-field="price" value="${esc(line.price)}"></label>
+<label>Tax %<input required type="number" min="0" max="100" step="0.0001" data-field="rate" value="${esc(line.rate)}" ${line.treatment==='Taxable'?'':'disabled'}></label>
+<button type="button" data-remove aria-label="Remove line ${index+1}" ${lineItems.length===1?'disabled':''}>×</button>
+<select aria-label="Tax treatment for line ${index+1}" data-field="treatment">${treatments.map(t=>`<option ${t===line.treatment?'selected':''}>${t}</option>`).join('')}</select>
+</div>`).join('');
+}
+$('lines').addEventListener('input',event=>{
+  const field=event.target.dataset.field;
+  if(!field) return;
+  const row=event.target.closest('.line');
+  lineItems[Number(row.dataset.index)][field]=event.target.value;
+  if(field==='treatment') row.querySelector('[data-field="rate"]').disabled=event.target.value!=='Taxable';
+});
+$('lines').addEventListener('click',event=>{
+  if(!event.target.hasAttribute('data-remove')||lineItems.length===1) return;
+  lineItems.splice(Number(event.target.closest('.line').dataset.index),1);renderLines();renderPaper();
+});
+$('addLine').onclick=()=>{lineItems.push(emptyLine(state.settings.defaultRate));renderLines();$('lines').lastElementChild.querySelector('input').focus();renderPaper();};
+$('invoiceForm').addEventListener('input',renderPaper);
+$('invoiceForm').addEventListener('change',renderPaper);
+function renderPaper() {
+  const i=collect(), s=i.seller, t=totals(i), m=n=>esc(money(n,i.currency));
+  const from=[s.businessName||'Your business',s.businessAddress,region(s.businessCountry),s.businessEmail,s.businessTax&&i.taxLabel+' ID '+s.businessTax].filter(Boolean).join('\n');
+  const to=[i.customerName||'Customer name',i.customerAddress,region(i.customerCountry),i.customerEmail,i.customerTax&&'Tax ID '+i.customerTax].filter(Boolean).join('\n');
+  $('paper').innerHTML=`<div class="paper-top"><div><h2>${esc(i.title||'Invoice')}</h2><p>${esc(i.number)}</p></div><div><p><strong>Issued</strong> ${esc(i.issued)}<br><strong>Due</strong> ${esc(i.due)}<br>${esc(i.currency)}${i.jurisdiction?' · '+esc(region(i.jurisdiction)):''}</p></div></div>
+<div class="grid"><div><small>FROM</small><p>${esc(from)}</p></div><div><small>BILL TO</small><p>${esc(to)}</p></div></div>
+<table><thead><tr><th>Description</th><th>Qty</th><th class="money">Unit price</th><th class="money">${esc(i.taxLabel)}</th><th class="money">Amount</th></tr></thead>
+<tbody>${i.lines.map(line=>{const a=amounts(line,i);return `<tr><td>${esc(line.description||'Service or product')}<br><small>${esc(line.treatment==='Taxable'?line.rate+'%':line.treatment)}</small></td><td>${esc(line.quantity)}</td><td class="money">${esc(line.price)}</td><td class="money">${m(a.tax)}</td><td class="money">${m(a.total)}</td></tr>`;}).join('')}</tbody></table>
+<div class="summary"><div><span>Subtotal before tax</span><span>${m(t.net)}</span></div><div><span>${esc(i.taxLabel)}</span><span>${m(t.tax)}</span></div><div class="total"><span>Total</span><span>${m(t.total)}</span></div>${t.paid?'<div><span>Paid</span><span>'+m(t.paid)+'</span></div><div class="total"><span>Balance due</span><span>'+m(t.balance)+'</span></div>':''}</div>
+${i.notes?'<p>'+esc(i.notes)+'</p>':''}`;
+}
+function validateInvoice(i) {
+  if(!$('invoiceForm').reportValidity()) return false;
+  if(!i.seller.businessName) { message('Add your business name in Business settings first.',true); return false; }
+  if(!i.customerName||!i.number||!i.title||!i.taxLabel||i.lines.some(line=>!line.description.trim())) { message('Complete the invoice and line descriptions.',true); return false; }
+  if(!i.jurisdiction) { message('Choose a tax jurisdiction.',true); return false; }
+  if(i.due<i.issued) { message('The due date must be on or after the issue date.',true); return false; }
+  if(state.invoices.some(other=>other.id!==i.id&&other.number.toLowerCase()===i.number.toLowerCase())) { message('That invoice number is already in use.',true); return false; }
+  const t=totals(i);
+  if(!Number.isSafeInteger(t.total)||t.balance<0) { message('The invoice total must be within range and cover recorded payments.',true); return false; }
+  if(i.payments.length&&state.invoices.find(other=>other.id===i.id).currency!==i.currency) { message('Reverse the recorded payments before changing currency.',true); return false; }
+  return true;
+}
+$('invoiceForm').onsubmit=async event=>{
+  event.preventDefault();
+  const i=collect();
+  if(!validateInvoice(i)) return;
+  const existing=editing!==null;
+  i.id=editing??uid();
+  const invoices=existing ? state.invoices.map(item=>item.id===editing?i:item) : [...state.invoices,i];
+  const match=/^INV-(\d+)$/i.exec(i.number);
+  const next=match&&Number.isSafeInteger(Number(match[1])+1)?Math.max(state.sequence,Number(match[1])+1):state.sequence;
+  if(await persist({...state,invoices,sequence:next})) { editing=i.id; baseline=fingerprint(); renderPaper(); message(i.number+' saved.'); }
+};
+$('print').onclick=()=>{ const i=collect(); if(validateInvoice(i)) { renderPaper(); window.print(); } };
+$('settingsForm').onsubmit=async event=>{
+  event.preventDefault();
+  const s=readFields(settingsFields);
+  if(!s.businessName||!s.businessCountry||!s.defaultTaxLabel) { message('Enter your business name, country and tax label.',true); return; }
+  s.defaultCurrency=s.defaultCurrency.toUpperCase();
+  if(!await persist({...state,settings:s})) return;
+  if(!editing) {
+    const wasClean=fingerprint()===baseline;
+    draftSeller={...s};
+    if(wasClean) resetInvoice(); else renderPaper();
+  }
+  message('Business settings saved.');
+};
+$('applyPreset').onclick=()=>{
+  const p=preset[$('businessCountry').value];
+  if(!p) { message('Enter the currency, tax label and rate for this country.',true); return; }
+  [$('defaultCurrency').value,$('defaultTaxLabel').value,$('defaultRate').value]=p;
+  message('Preset filled in. Save business settings to apply it to new invoices.');
+};
+function invoiceStatus(i,t) {
+  if(t.balance===0) return t.total===0?'No balance':'Paid';
+  if(i.due<localDate()) return t.paid?'Part paid · Overdue':'Overdue';
+  return t.paid?'Part paid':'Unpaid';
+}
+function renderRecords() {
+  if(!state.invoices.length) { $('invoiceList').innerHTML='<p class="muted" style="margin-top:16px">Saved invoices will appear here.</p>'; return; }
+  $('invoiceList').innerHTML='<table><thead><tr><th>Invoice</th><th>Customer</th><th>Due</th><th>Total</th><th>Balance</th><th>Status</th><th>Actions</th></tr></thead><tbody>'+[...state.invoices].reverse().map(i=>{
+    const t=totals(i);
+    return `<tr><td>${esc(i.number)}</td><td>${esc(i.customerName)}</td><td>${esc(i.due)}</td><td>${esc(money(t.total,i.currency))}</td><td>${esc(money(t.balance,i.currency))}</td><td>${invoiceStatus(i,t)}</td><td><div class="actions"><button data-action="open" data-id="${esc(i.id)}">Open</button><button data-action="copy" data-id="${esc(i.id)}">Duplicate</button><button data-action="payment" data-id="${esc(i.id)}">Payments</button></div></td></tr>`;
+  }).join('')+'</tbody></table>';
+}
+$('invoiceList').onclick=event=>{
+  const button=event.target.closest('[data-action]');
+  if(!button) return;
+  const i=state.invoices.find(item=>item.id===button.dataset.id);
+  if(button.dataset.action==='payment') { paymentInvoice=i.id; openPayments(i); return; }
+  if(fingerprint()!==baseline&&!confirm('Discard unsaved invoice changes?')) return;
+  if(button.dataset.action==='copy') {
+    resetInvoice();
+    const dates=readFields(['number','issued','due']);
+    putFields(invoiceFields,{...i,...dates});
+  } else {
+    editing=i.id; draftSeller={...i.seller}; putFields(invoiceFields,i);
+  }
+  activeCustomer=''; lineItems=i.lines.map(line=>({...line})); renderCustomers();renderLines();renderPaper();
+  if(editing) baseline=fingerprint();
+  show('compose');message(button.dataset.action==='copy'?'Invoice duplicated as a new draft.':'');
+};
+function openPayments(i) {
+  const t=totals(i), f=factor(i.currency);
+  $('paymentCard').hidden=false;
+  $('paymentSummary').textContent=i.number+' · Balance '+money(t.balance,i.currency);
+  $('payDate').value=localDate(); $('payRef').value='';
+  $('payAmount').min=1/f; $('payAmount').step=1/f; $('payAmount').max=t.balance/f; $('payAmount').value=t.balance>0?t.balance/f:'';
+  $('paymentForm').querySelectorAll('input,button[type=submit]').forEach(el=>el.disabled=t.balance<=0);
+  $('paymentHistory').innerHTML=(i.payments??[]).length ? '<table><thead><tr><th>Date</th><th>Amount</th><th>Reference</th><th></th></tr></thead><tbody>'+i.payments.map(p=>`<tr><td>${esc(p.date)}</td><td>${esc(money(p.amount,i.currency))}</td><td>${esc(p.reference)}</td><td><button data-payment="${esc(p.id)}">Reverse</button></td></tr>`).join('')+'</tbody></table>' : '';
+  $('paymentCard').scrollIntoView({block:'nearest'});
+}
+$('closePayment').onclick=()=>{$('paymentCard').hidden=true; paymentInvoice=null;};
+async function savePayments(i,payments) {
+  const updated={...i,payments};
+  const wasClean=fingerprint()===baseline;
+  if(!await persist({...state,invoices:state.invoices.map(item=>item.id===i.id?updated:item)})) return false;
+  if(wasClean) baseline=fingerprint();
+  renderPaper(); renderRecords(); openPayments(updated);
+  return true;
+}
+$('paymentForm').onsubmit=async event=>{
+  event.preventDefault();
+  const i=state.invoices.find(item=>item.id===paymentInvoice);
+  if(!i) return;
+  const amount=rounding(Number($('payAmount').value)*factor(i.currency));
+  if(amount<=0||amount>totals(i).balance) { message('Enter a payment within the outstanding balance.',true); return; }
+  if(await savePayments(i,[...i.payments,{id:uid(),amount,date:$('payDate').value,reference:$('payRef').value.trim()}])) message('Payment recorded.');
+};
+$('paymentHistory').onclick=async event=>{
+  const button=event.target.closest('[data-payment]');
+  if(!button||!confirm('Reverse this recorded payment?')) return;
+  const i=state.invoices.find(item=>item.id===paymentInvoice);
+  if(await savePayments(i,i.payments.filter(p=>p.id!==button.dataset.payment))) message('Payment reversed.');
+};
+function download(name,content,type) {
+  const url=URL.createObjectURL(new Blob([content],{type}));
+  const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+$('backup').onclick=()=>download('Zero_Issues_Backup_'+localDate()+'.json',JSON.stringify(state,null,2),'application/json');
+$('csv').onclick=()=>{
+  const cell=value=>{const string=String(value);return '"'+(/^[\s]*[=+\-@\t\r]/.test(string)?"'":"")+string.replace(/"/g,'""')+'"';};
+  const rows=[['Invoice','Customer','Issued','Due','Currency','Subtotal','Tax','Total','Paid','Balance','Status']];
+  for(const i of state.invoices) {
+    const t=totals(i), f=factor(i.currency);
+    rows.push([i.number,i.customerName,i.issued,i.due,i.currency,t.net/f,t.tax/f,t.total/f,t.paid/f,t.balance/f,invoiceStatus(i,t)]);
+  }
+  download('Invoice_Register_'+localDate()+'.csv',rows.map(row=>row.map(cell).join(',')).join('\r\n'),'text/csv');
+};
+resetInvoice();
+startAuth();
+window.addEventListener('beforeunload',event=>{
+  if(readyAccount&&fingerprint()!==baseline) { event.preventDefault(); event.returnValue=''; }
+});
+</script>
+</html>
