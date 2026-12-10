@@ -235,7 +235,7 @@ $('signInForm').onsubmit=async event=>{
   button.disabled=true;
   try {
     const redirect=new URL(location.pathname,location.origin).href;
-    const {error}=await client.auth.signInWithOtp({email:$('email').value.trim(),options:{emailRedirectTo:redirect,shouldCreateUser:true}});
+    const {error}=await client.auth.signInWithOtp({email:$('email').value.trim(),options:{emailRedirectTo:redirect,shouldCreateUser:true
     if(error) authMessage('Could not send a sign-in link. Please try again in a minute.');
     else authMessage('Check your email and open the link in this browser on the same device.');
   } catch { authMessage('Could not connect. Check your connection and try again.'); }
