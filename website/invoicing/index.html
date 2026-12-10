@@ -1,26 +1,42 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-NZ">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Unlimited invoices, saved clients and repeat invoicing for NZ$4.99 per month.">
 <title>Zero Issues Invoicing</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f6f3;color:#192822;font:15px system-ui,sans-serif}header{background:#162c24;color:white;padding:20px max(20px,calc((100vw - 1200px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header strong{font-size:20px}header small{color:#bfdbcf}main{max-width:1240px;margin:auto;padding:28px 20px}h1,h2,p{margin:0 0 14px}h1{font-size:clamp(28px,5vw,42px);letter-spacing:-.045em}h2{font-size:17px}small,.muted{color:#53645c}nav,.actions{display:flex;gap:8px;flex-wrap:wrap}button{cursor:pointer;font:inherit;font-weight:650;padding:9px 13px;border:1px solid #c7d3cb;background:white;color:#19382a;border-radius:8px}button:hover{background:#e4f1e8}button:disabled{opacity:.5;cursor:default}.primary,nav [aria-current=true]{background:#226344;color:#fff;border-color:#226344}.primary:hover,nav [aria-current=true]:hover{background:#194c34}.layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:20px}.card{background:white;border:1px solid #d9e1dc;border-radius:14px;padding:19px;margin-bottom:14px;min-width:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.wide{grid-column:1/-1}label{display:grid;gap:5px;font-weight:600;font-size:13px}input,select,textarea{width:100%;min-width:0;padding:9px;border:1px solid #b9c7be;border-radius:7px;background:white;color:inherit;font:inherit}textarea{resize:vertical}input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #458d67;outline-offset:2px}.line{display:grid;grid-template-columns:minmax(115px,2fr) repeat(3,minmax(65px,1fr)) auto;gap:7px;align-items:end;margin-bottom:10px}.line select{grid-column:1/-1}.paper{overflow-wrap:anywhere}.paper h2{font-size:26px}.paper p{white-space:pre-wrap}.paper-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.summary{margin-left:auto;max-width:295px;margin-top:14px}.summary div{display:flex;justify-content:space-between;gap:8px;padding:6px 0}.summary .total{border-top:1px solid #c7d3cb;font-weight:800}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:left;padding:10px 7px;border-bottom:1px solid #e0e7e2;vertical-align:top}td.money,th.money{text-align:right;white-space:nowrap}.notice{color:#275940;margin:10px 0;min-height:1.4em}.notice.error{color:#9c2424}details summary{cursor:pointer;font-weight:700}details .grid{margin-top:12px}[hidden]{display:none!important}@media(max-width:880px){.layout{grid-template-columns:1fr}}@media(max-width:510px){main{padding:18px 12px}.card{padding:12px}.line{grid-template-columns:repeat(3,minmax(0,1fr)) auto}.line label:first-child{grid-column:1/-1}}@media print{body{background:white;color:black}header,.screen,.editor,#records,#settings{display:none!important}main,.layout{display:block;margin:0;padding:0;max-width:none}#compose{display:block!important}.paper{display:block!important;border:0;box-shadow:none;padding:0}.paper tr{break-inside:avoid}.summary{break-inside:avoid}thead{display:table-header-group}}
+#authPanel{max-width:560px;margin:0 auto}header a{color:inherit}button{min-height:44px}input,select,textarea{font-size:16px}
+@media(max-width:650px){
+  #invoiceList thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  #invoiceList :is(table,tbody,tr,td){display:block}
+  #invoiceList tr{padding:12px 0;border-bottom:1px solid #d9e1dc}
+  #invoiceList td{display:flex;justify-content:space-between;gap:12px;padding:4px 0;border:0;overflow-wrap:anywhere}
+  #invoiceList td[data-label]::before{content:attr(data-label);font-weight:650}
+  #invoiceList .actions{margin-top:6px}
+}
+@media(max-width:510px){.grid{grid-template-columns:1fr}}
 </style>
-<header><strong>Zero Issues Invoicing</strong><small>Private invoicing preview</small></header>
+<header><strong>Zero Issues Invoicing</strong><a href="/">Zero Issues home</a></header>
 <main>
 <section id="authPanel" class="card screen" aria-labelledby="authTitle">
-<h1 id="authTitle">Sign in to invoice</h1>
+<h1 id="authTitle">Zero Issues Invoicing</h1>
+<p><strong>NZ$4.99 per month</strong></p>
+<p>Unlimited invoices. Save client and business details, then reuse a past invoice to bill the same client again.</p>
 <form id="signInForm">
 <label>Email address<input id="email" type="email" autocomplete="email" required></label>
 <p class="muted" style="margin-top:12px">Enter your email to sign up or sign in.</p>
 <button class="primary" id="sendLink" type="submit">Email me a sign-in link</button>
 </form>
+<div id="billingActions" class="actions" hidden>
+<button id="subscribe" class="primary">Subscribe for NZ$4.99/month</button>
+<button id="billingPortal" hidden>Manage subscription</button>
+</div>
 <p id="authStatus" class="notice" role="status"></p>
-<div class="actions"><button id="retryLoad" hidden>Retry loading records</button><button id="authSignOut" hidden>Sign out</button></div>
+<div class="actions"><button id="retryLoad" hidden>Check subscription and retry</button><button id="authSignOut" hidden>Sign out</button></div>
 </section>
 <div id="workspace" hidden>
-<div class="screen actions" style="justify-content:space-between;align-items:center;margin-bottom:12px"><small id="signedInEmail"></small><button id="signOut">Sign out</button></div>
+<div class="screen actions" style="justify-content:space-between;align-items:center;margin-bottom:12px"><small id="signedInEmail"></small><div class="actions"><button id="workspaceBilling">Manage subscription</button><button id="signOut">Sign out</button></div></div>
 <div id="workspaceBody">
 <section class="screen">
 <h1>Invoices</h1>
@@ -138,13 +154,21 @@ async function loadAccount(session) {
   $('signInForm').hidden=Boolean(id);
   $('authSignOut').hidden=!id;
   $('retryLoad').hidden=true;
+  $('billingActions').hidden=true;
   if(!id) {
     state=blank(); paymentInvoice=null; $('paymentCard').hidden=true;
     resetInvoice(); $('invoiceList').replaceChildren();
     return;
   }
-  authMessage('Loading your invoices…');
+  authMessage('Checking your subscription…');
   try {
+    const plan = await checkBilling('status');
+    if (account !== id) return;
+    if (!plan.active) {
+      showSubscription(plan);
+      return;
+    }
+    authMessage('Loading your invoices…');
     const [profile,customers,invoices]=await Promise.all([
       client.from('invoicing_profiles').select('settings').eq('user_id',id).maybeSingle().then(requireSuccess),
       listRows('invoicing_customers','id,details',id),
@@ -159,7 +183,7 @@ async function loadAccount(session) {
     $('workspace').hidden=false; $('authPanel').hidden=true;
   } catch {
     if(account===id) {
-      authMessage('Could not load your records. Try again before entering invoice details.');
+      authMessage('Could not check your subscription or load your records. Please try again.');
       $('retryLoad').hidden=false;
     }
   } finally {
@@ -235,7 +259,7 @@ $('signInForm').onsubmit=async event=>{
   button.disabled=true;
   try {
     const redirect=new URL(location.pathname,location.origin).href;
-    const {error}=await client.auth.signInWithOtp({email:$('email').value.trim(),options:{emailRedirectTo:redirect,shouldCreateUser:true
+    const {error}=await client.auth.signInWithOtp({email:$('email').value.trim(),options:{emailRedirectTo:redirect,shouldCreateUser:true}});
     if(error) authMessage('Could not send a sign-in link. Please try again in a minute.');
     else authMessage('Check your email and open the link in this browser on the same device.');
   } catch { authMessage('Could not connect. Check your connection and try again.'); }
@@ -251,6 +275,69 @@ function startAuth() {
   if(callbackError) authMessage('This sign-in link is unavailable or expired. Request a fresh link on this device.');
   client.auth.onAuthStateChange((event,session)=>setTimeout(()=>loadAccount(session),0));
 }
+async function checkBilling(action) {
+  return requireSuccess(await client.functions.invoke('invoicing-billing', {body:{action}}));
+}
+
+function showSubscription(plan) {
+  $('billingActions').hidden = false;
+  $('subscribe').hidden = plan.canManage;
+  $('billingPortal').hidden = !plan.canManage;
+  $('retryLoad').hidden = false;
+  authMessage(plan.canManage ? 'Your subscription is pending or needs attention. Check again after updating it.' : 'Subscribe to start invoicing.');
+}
+
+let checkingBilling = false;
+async function billingAction(action, button) {
+  if (checkingBilling || !account || busy) return;
+  const id = account;
+  checkingBilling = true;
+  button.disabled = true;
+  try {
+    const result = await checkBilling(action);
+    if (account !== id) return;
+    if (result.url) {
+      location.assign(result.url);
+      return;
+    }
+    if (result.active) await $('retryLoad').onclick();
+    else if (!readyAccount) showSubscription(result);
+    else message('Open your subscription from the sign-in screen to update billing.', true);
+  } catch {
+    const error = 'Could not open billing. Please try again.';
+    if (readyAccount) message(error, true);
+    else authMessage(error);
+  } finally {
+    checkingBilling = false;
+    button.disabled = false;
+  }
+}
+$('subscribe').onclick = event => billingAction('checkout', event.currentTarget);
+$('billingPortal').onclick = event => billingAction('portal', event.currentTarget);
+$('workspaceBilling').onclick = event => billingAction('portal', event.currentTarget);
+
+let refreshingAccess = false;
+async function refreshBillingAccess() {
+  const id = readyAccount;
+  if (!id || document.hidden || refreshingAccess) return;
+  refreshingAccess = true;
+  try {
+    const plan = await checkBilling('status');
+    if (id === readyAccount && !plan.active) {
+      const {data} = await client.auth.getSession();
+      if (readyAccount !== id || data.session?.user.id !== id) return;
+      readyAccount = null;
+      await loadAccount(data.session);
+    }
+  } catch {
+    if (id === readyAccount) message('Could not refresh subscription access. Retry by reopening this page if saving fails.', true);
+  } finally {
+    refreshingAccess = false;
+  }
+}
+setInterval(refreshBillingAccess, 120_000);
+document.addEventListener('visibilitychange', refreshBillingAccess);
+
 function localDate(offset=0) {
   const d=new Date(); d.setDate(d.getDate()+offset);
   return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
@@ -417,13 +504,14 @@ function renderRecords() {
   if(!state.invoices.length) { $('invoiceList').innerHTML='<p class="muted" style="margin-top:16px">Saved invoices will appear here.</p>'; return; }
   $('invoiceList').innerHTML='<table><thead><tr><th>Invoice</th><th>Customer</th><th>Due</th><th>Total</th><th>Balance</th><th>Status</th><th>Actions</th></tr></thead><tbody>'+[...state.invoices].reverse().map(i=>{
     const t=totals(i);
-    return `<tr><td>${esc(i.number)}</td><td>${esc(i.customerName)}</td><td>${esc(i.due)}</td><td>${esc(money(t.total,i.currency))}</td><td>${esc(money(t.balance,i.currency))}</td><td>${invoiceStatus(i,t)}</td><td><div class="actions"><button data-action="open" data-id="${esc(i.id)}">Open</button><button data-action="copy" data-id="${esc(i.id)}">Duplicate</button><button data-action="payment" data-id="${esc(i.id)}">Payments</button></div></td></tr>`;
+    return `<tr><td data-label="Invoice">${esc(i.number)}</td><td data-label="Customer">${esc(i.customerName)}</td><td data-label="Due">${esc(i.due)}</td><td data-label="Total">${esc(money(t.total,i.currency))}</td><td data-label="Balance">${esc(money(t.balance,i.currency))}</td><td data-label="Status">${invoiceStatus(i,t)}</td><td><div class="actions"><button data-action="open" data-id="${esc(i.id)}">Open</button><button data-action="copy" data-id="${esc(i.id)}">Duplicate</button><button data-action="payment" data-id="${esc(i.id)}">Payments</button></div></td></tr>`;
   }).join('')+'</tbody></table>';
 }
 $('invoiceList').onclick=event=>{
   const button=event.target.closest('[data-action]');
   if(!button) return;
   const i=state.invoices.find(item=>item.id===button.dataset.id);
+  if(!i) return;
   if(button.dataset.action==='payment') { paymentInvoice=i.id; openPayments(i); return; }
   if(fingerprint()!==baseline&&!confirm('Discard unsaved invoice changes?')) return;
   if(button.dataset.action==='copy') {
