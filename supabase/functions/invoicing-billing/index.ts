@@ -38,11 +38,29 @@ async function verifyCheckoutPrice(price: string) {
   }
 }
 
+function savedStripeServerKey(): string {
+  const raw = Deno.env.get("STRIPE_SECRET_KEY") ?? Deno.env.get("stripe") ?? "";
+  const trimmed = raw.trim();
+  return trimmed.replace(/^(["'])(.*)\1$/, "$2").trim();
+}
+
+function stripeKeyIssue(key: string): string | null {
+  if (!key) return "missing";
+  if (/^pk_/.test(key)) return "publishable key";
+  if (/^(sk|rk)_test_/.test(key)) return "test or sandbox key";
+  if (key.startsWith("whsec_")) return "webhook signing secret";
+  if (key.startsWith("price_")) return "price ID";
+  if (!/^(sk|rk)_live_[A-Za-z0-9_-]+$/.test(key)) return "unrecognized key format";
+  return null;
+}
+
+const stripeConfigIssue = stripeKeyIssue(savedStripeServerKey());
+if (stripeConfigIssue) console.warn("Checkout configuration:", stripeConfigIssue);
+
 function stripeServerKey(): string {
-  const key = Deno.env.get("STRIPE_SECRET_KEY") || Deno.env.get("stripe");
-  if (!key || !/^(sk|rk)_live_[A-Za-z0-9]+$/.test(key)) {
-    throw new Error("Missing or invalid live Stripe server key");
-  }
+  const key = savedStripeServerKey();
+  const issue = stripeKeyIssue(key);
+  if (issue) throw new Error("Invalid live Stripe server key: " + issue);
   return key;
 }
 
