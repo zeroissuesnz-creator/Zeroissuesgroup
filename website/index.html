@@ -24,6 +24,7 @@
 .home .intro{margin:0 0 18px}
 .home .tool-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .home .tool{display:grid;grid-template-columns:1fr auto;gap:5px 8px;background:#fff;border:1px solid #d3e2e9;border-radius:14px;padding:16px;text-decoration:none}
+.home .tool-arrow{width:7px;height:7px;border:solid #126c75;border-width:2px 2px 0 0;transform:rotate(45deg);margin:4px}
 .home .tool:hover{background:#edf8f6;border-color:#75aaa6}
 .home .tool span:last-child{grid-column:1/-1;color:#415c6c;font-size:14px}
 .home .tool b{line-height:1.22}
@@ -32,35 +33,35 @@
 .home #services .card h3{font-size:18px;line-height:1.25;margin:0}
 .home #services .card p{margin:6px 0 0}
 @media(max-width:760px){.home-nav{column-gap:12px;grid-template-columns:1fr auto}.home-nav .navlinks{grid-row:2;grid-column:1/-1;justify-content:flex-start;gap:0 16px}.home-nav>.btn{grid-row:1;grid-column:2;padding:10px 14px}.home .hero-layout{grid-template-columns:1fr}.home .hero{padding:30px 0}.home .mock{display:none}.home .tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home .section{padding:32px 0}}
-@media(max-width:380px){.home .tool{padding:12px}.home-nav .navlinks{gap:0 12px}}
+@media(max-width:480px){.home-nav{padding:9px 0;gap:1px 9px}.home-nav>.btn{white-space:nowrap}.home-nav .navlinks{justify-content:space-between;gap:0 7px}.home-nav .navlinks a{font-size:12px}.home h1{font-size:clamp(34px,9vw,41px);max-width:none}.home .hero{padding:21px 0 24px}.home .tool{padding:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body><a class="skip" href="#main">Skip to content</a><div class="wrap"><nav class="home-nav" aria-label="Main navigation">
-<a class="brand" href="/" aria-label="Zero Issues home">zero<span>issues</span><span aria-hidden="true"> ↗</span></a>
-<div class="navlinks"><a href="#services">Bookkeeping &amp; Xero</a><a href="#tools">Free tools</a><a href="/stayledger/">StayLedger</a><a href="#contact">Contact</a></div>
-<a class="btn" href="/invoicing/">Open invoicing <span aria-hidden="true">↗</span></a>
+<a class="brand" href="/" aria-label="Zero Issues home">zero<span>issues</span></a>
+<div class="navlinks"><a href="#services">Bookkeeping</a><a href="#tools">Free tools</a><a href="/stayledger/">StayLedger</a><a href="#contact">Contact</a></div>
+<a class="btn" href="/invoicing/">Open invoicing</a>
 </nav></div>
 <main id="main" class="home">
 <header class="hero"><div class="wrap hero-layout">
 <div><span class="eyebrow">Zero Issues Invoicing</span>
 <h1>Simple invoicing for <em>small businesses.</em></h1>
-<p class="lead">Create invoices, save your clients and use a past invoice to start the next one. Works on your phone or computer.</p>
-<div class="actions"><a class="btn" href="/invoicing/">Open invoicing <span aria-hidden="true">↗</span></a><a class="btn alt" href="#services">Get bookkeeping help</a></div>
+<p class="lead">Create invoices, save client details and reuse past invoices from your phone or computer.</p>
+<div class="actions"><a class="btn" href="/invoicing/">Open invoicing</a><a class="btn alt" href="#services">Get bookkeeping help</a></div>
 <p class="plan"><strong>NZ$4.99 per month</strong> · Unlimited invoices</p></div>
 <div class="mock" aria-hidden="true"><div class="mock-head"><strong>Invoicing</strong><span class="chip">Zero Issues</span></div><ul>
-<li><span>✓</span> Create an invoice</li><li><span>✓</span> Save client details</li><li><span>✓</span> Reuse a past invoice</li>
+<li><span>·</span> Create an invoice</li><li><span>·</span> Save client details</li><li><span>·</span> Reuse a past invoice</li>
 </ul></div>
 </div></header>
 <section class="section wrap" id="tools" aria-labelledby="tools-title">
 <span class="eyebrow">Free tools</span><h2 id="tools-title">Go straight to the tool you need.</h2>
 <div class="tool-grid">
-<a class="tool" href="/loan/"><b>Loan calculator</b><span aria-hidden="true">↗</span><span>Check repayments and interest.</span></a>
-<a class="tool" href="/rental/"><b>Rental workbook</b><span aria-hidden="true">↗</span><span>Work out rental income and costs.</span></a>
-<a class="tool" href="/gst/"><b>GST workpaper</b><span aria-hidden="true">↗</span><span>Review GST by reporting period.</span></a>
-<a class="tool" href="/stayledger/"><b>StayLedger</b><span aria-hidden="true">↗</span><span>Reconcile accommodation payouts.</span></a>
+<a class="tool" href="/loan/"><b>Loan calculator</b><span aria-hidden="true" class="tool-arrow"></span><span>Check repayments and interest.</span></a>
+<a class="tool" href="/rental/"><b>Rental workbook</b><span aria-hidden="true" class="tool-arrow"></span><span>Work out rental income and costs.</span></a>
+<a class="tool" href="/gst/"><b>GST workpaper</b><span aria-hidden="true" class="tool-arrow"></span><span>Review GST by reporting period.</span></a>
+<a class="tool" href="/stayledger/"><b>StayLedger</b><span aria-hidden="true" class="tool-arrow"></span><span>Reconcile accommodation payouts.</span></a>
 </div></section>
 <section class="section wrap" id="services"><span class="eyebrow">Practical support</span><h2>Bookkeeping &amp; Xero help</h2>
 <p class="intro">Need a hand catching up or sorting out your accounts? Ask about a confidential review.</p>
-<div class="service-cta"><a class="btn" data-email data-subject="Xero health check enquiry" href="mailto:zeroissuesnz@gmail.com?subject=Xero%20health%20check%20enquiry">Ask for a free Xero health check <span aria-hidden="true">↗</span></a></div><div class="three"><article class="card"><h3>Xero clean-ups</h3><p>Catch up transactions, investigate inconsistent balances and restore useful records.</p></article><article class="card"><h3>Bank reconciliation</h3><p>Review unmatched items, duplicates, allocations and balances that do not agree.</p></article><article class="card"><h3>GST preparation</h3><p>Review coding and reconcile records so your GST workings are ready for review.</p></article><article class="card"><h3>Debtors & creditors</h3><p>Investigate old invoices, outstanding bills, credits and misallocated payments.</p></article><article class="card"><h3>Bookkeeping support</h3><p>Get help with routine account processing and keeping the numbers organised.</p></article><article class="card"><h3>Financial preparation</h3><p>Prepare year-to-date reports and supporting information for your accountant or lender.</p></article></div><p class="small">Work is scoped and quoted before it begins. This service focuses on your bookkeeping and Xero records; IRD representation is not included.</p></section><section class="section soft"><div class="wrap"><h2>A straightforward place to start.</h2><div class="three"><div><span class="chip">01 · Tell us</span><h3>What's not working?</h3><p>Email a short description of the problem and what you need help with.</p></div><div><span class="chip">02 · Understand</span><h3>Review the scope.</h3><p>We clarify what needs attention and agree access arrangements and a quote.</p></div><div><span class="chip">03 · Resolve</span><h3>Move forward.</h3><p>We carry out the agreed work and explain the corrections and next steps.</p></div></div></div></section><section class="section wrap" id="contact"><div class="dark"><h2>Get in touch</h2><p>Questions about invoicing or need bookkeeping help? Tell us what you need.</p><a class="btn" data-email data-subject="Bookkeeping and Xero support enquiry" href="mailto:zeroissuesnz@gmail.com">Email Zero Issues ↗</a></div></section></main><footer><div class="wrap foot"><span>© 2026 Zero Issues · Back to Zero. Forward with Confidence.</span><span><a data-email data-email-text href="mailto:zeroissuesnz@gmail.com">zeroissuesnz@gmail.com</a></span></div></footer><script src="/assets/config.js"></script><script src="/assets/site.js"></script><script type="text/javascript">
+<div class="service-cta"><a class="btn" data-email data-subject="Xero health check enquiry" href="mailto:zeroissuesnz@gmail.com?subject=Xero%20health%20check%20enquiry">Ask for a free Xero health check</a></div><div class="three"><article class="card"><h3>Xero clean-ups</h3><p>Catch up transactions, investigate inconsistent balances and restore useful records.</p></article><article class="card"><h3>Bank reconciliation</h3><p>Review unmatched items, duplicates, allocations and balances that do not agree.</p></article><article class="card"><h3>GST preparation</h3><p>Review coding and reconcile records so your GST workings are ready for review.</p></article><article class="card"><h3>Debtors & creditors</h3><p>Investigate old invoices, outstanding bills, credits and misallocated payments.</p></article><article class="card"><h3>Bookkeeping support</h3><p>Get help with routine account processing and keeping the numbers organised.</p></article><article class="card"><h3>Financial preparation</h3><p>Prepare year-to-date reports and supporting information for your accountant or lender.</p></article></div><p class="small">Work is scoped and quoted before it begins. This service focuses on your bookkeeping and Xero records; IRD representation is not included.</p></section><section class="section soft"><div class="wrap"><h2>A straightforward place to start.</h2><div class="three"><div><span class="chip">01 · Tell us</span><h3>What's not working?</h3><p>Email a short description of the problem and what you need help with.</p></div><div><span class="chip">02 · Understand</span><h3>Review the scope.</h3><p>We clarify what needs attention and agree access arrangements and a quote.</p></div><div><span class="chip">03 · Resolve</span><h3>Move forward.</h3><p>We carry out the agreed work and explain the corrections and next steps.</p></div></div></div></section><section class="section wrap" id="contact"><div class="dark"><h2>Get in touch</h2><p>Questions about invoicing or need bookkeeping help? Tell us what you need.</p><a class="btn" data-email data-subject="Bookkeeping and Xero support enquiry" href="mailto:zeroissuesnz@gmail.com">Email Zero Issues</a></div></section></main><footer><div class="wrap foot"><span>© 2026 Zero Issues · Back to Zero. Forward with Confidence.</span><span><a data-email data-email-text href="mailto:zeroissuesnz@gmail.com">zeroissuesnz@gmail.com</a></span></div></footer><script src="/assets/config.js"></script><script src="/assets/site.js"></script><script type="text/javascript">
 var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
 (function(){
 var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
