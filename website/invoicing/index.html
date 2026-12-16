@@ -2,7 +2,7 @@
 <html lang="en-NZ">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Unlimited invoices, saved clients and repeat invoicing for NZ$4.99 per month.">
+<meta name="description" content="Professional invoices, saved customers, quotes and payment tracking for NZ$4.99 per month.">
 <title>Zero Issues Invoicing</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f6f3;color:#192822;font:15px system-ui,sans-serif}header{background:#162c24;color:white;padding:20px max(20px,calc((100vw - 1200px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header strong{font-size:20px}header small{color:#bfdbcf}main{max-width:1240px;margin:auto;padding:28px 20px}h1,h2,p{margin:0 0 14px}h1{font-size:clamp(28px,5vw,42px);letter-spacing:-.045em}h2{font-size:17px}small,.muted{color:#53645c}nav,.actions{display:flex;gap:8px;flex-wrap:wrap}button{cursor:pointer;font:inherit;font-weight:650;padding:9px 13px;border:1px solid #c7d3cb;background:white;color:#19382a;border-radius:8px}button:hover{background:#e4f1e8}button:disabled{opacity:.5;cursor:default}.primary,nav [aria-current=true]{background:#226344;color:#fff;border-color:#226344}.primary:hover,nav [aria-current=true]:hover{background:#194c34}.layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:20px}.card{background:white;border:1px solid #d9e1dc;border-radius:14px;padding:19px;margin-bottom:14px;min-width:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.wide{grid-column:1/-1}label{display:grid;gap:5px;font-weight:600;font-size:13px}input,select,textarea{width:100%;min-width:0;padding:9px;border:1px solid #b9c7be;border-radius:7px;background:white;color:inherit;font:inherit}textarea{resize:vertical}input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #458d67;outline-offset:2px}.line{display:grid;grid-template-columns:minmax(115px,2fr) repeat(3,minmax(65px,1fr)) auto;gap:7px;align-items:end;margin-bottom:10px}.line select{grid-column:1/-1}.paper{overflow-wrap:anywhere}.paper h2{font-size:26px}.paper p{white-space:pre-wrap}.paper-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.summary{margin-left:auto;max-width:295px;margin-top:14px}.summary div{display:flex;justify-content:space-between;gap:8px;padding:6px 0}.summary .total{border-top:1px solid #c7d3cb;font-weight:800}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:left;padding:10px 7px;border-bottom:1px solid #e0e7e2;vertical-align:top}td.money,th.money{text-align:right;white-space:nowrap}.notice{color:#275940;margin:10px 0;min-height:1.4em}.notice.error{color:#9c2424}details summary{cursor:pointer;font-weight:700}details .grid{margin-top:12px}[hidden]{display:none!important}@media(max-width:880px){.layout{grid-template-columns:1fr}}@media(max-width:510px){main{padding:18px 12px}.card{padding:12px}.line{grid-template-columns:repeat(3,minmax(0,1fr)) auto}.line label:first-child{grid-column:1/-1}}@media print{body{background:white;color:black}header,.screen,.editor,#records,#settings{display:none!important}main,.layout{display:block;margin:0;padding:0;max-width:none}#compose{display:block!important}.paper{display:block!important;border:0;box-shadow:none;padding:0}.paper tr{break-inside:avoid}.summary{break-inside:avoid}thead{display:table-header-group}}
@@ -16,13 +16,19 @@
   #invoiceList .actions{margin-top:6px}
 }
 @media(max-width:510px){.grid{grid-template-columns:1fr}}
+:root{--bg:#f4f7f4;--surface:#fff;--ink:#192822;--muted:#5d6e64;--border:#dce5de;--brand:#226344;--soft:#edf4ee;--shadow:0 2px 12px #183d2510}body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}main{max-width:1440px;padding:28px 30px}header{padding:18px max(22px,calc((100vw - 1400px)/2));background:#153a2c}header strong{letter-spacing:-.035em}.card{background:var(--surface);border-color:var(--border);box-shadow:var(--shadow);padding:22px;border-radius:16px}.muted,small{color:var(--muted)}h1{margin:0;font-size:36px;line-height:1.15}h2{letter-spacing:-.02em;font-size:18px}button{border-color:var(--border);background:var(--surface);color:var(--ink);border-radius:9px;min-height:44px}button:hover{background:var(--soft)}input,textarea,select{background:var(--surface);border-color:var(--border);color:var(--ink);min-height:44px}button:focus-visible{outline-offset:3px}.workspace-head,.section-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}.workspace-head p{margin:7px 0 0}.section-heading h2{margin:0}.workspace-nav{gap:6px;overflow:auto;flex-wrap:nowrap;padding:5px 0 10px;scrollbar-width:thin;border-bottom:1px solid var(--border);margin-bottom:10px}.workspace-nav button{flex-shrink:0;white-space:nowrap;border:1px solid transparent;background:transparent;color:var(--muted);padding:9px 12px;font-size:14px}.workspace-nav button[aria-current=true]{color:var(--brand);background:var(--soft);border-color:var(--border)}.statusbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-height:42px;margin-bottom:10px}.statusbar .notice{margin:0;flex:1;min-height:0}#saveIndicator{font-size:12px;border:1px solid var(--border);border-radius:999px;padding:5px 10px;color:var(--muted);background:var(--surface);font-weight:650}#saveIndicator[data-state=saved]{color:#20764b;background:#e5f6e9}#saveIndicator[data-state=error]{color:#b44d3d}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:17px}.metric{display:flex;flex-direction:column;gap:8px;margin:0;min-height:118px}.metric strong{font-size:clamp(19px,2.2vw,29px);font-weight:750;letter-spacing:-.045em;overflow-wrap:anywhere}.metric small{font-size:12px}.dashboard-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px}.simple-row{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border)}.simple-row:last-child{border-bottom:0}.simple-row>div:first-child{flex:1;min-width:0;overflow-wrap:anywhere}.simple-row small{display:block;margin-top:3px}.simple-row button{min-height:38px;font-size:13px}.empty{padding:20px 12px;color:var(--muted);background:var(--soft);border-radius:10px;margin:12px 0;text-align:center}.empty button{margin-left:8px}.chip{display:inline-block;white-space:normal;padding:4px 9px;border-radius:99px;font-size:12px;font-weight:700;background:var(--soft);color:var(--brand);border:1px solid var(--border)}.chip.danger{background:#fff0e8;color:#a53920;border-color:#fad4c5}.chip.success{color:#14613c;background:#e5f6e9;border-color:#bcddcc}.setup-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.setup-step{text-align:left;display:flex;gap:10px;min-height:85px;align-items:flex-start;padding:12px}.setup-step strong,.setup-step small{display:block}.setup-step small{font-weight:400;line-height:1.4;margin-top:4px}.step-mark{display:grid;place-items:center;width:22px;height:22px;flex:0 0 22px;border:1px solid var(--border);border-radius:50%;color:var(--brand)}.text-button{background:transparent;border:0;text-decoration:underline;justify-self:start}.compact{min-width:115px}.filters{margin-bottom:14px}.spaced{margin-top:14px}.settings-subheading{margin:24px 0 14px}.logo-preview img,.paper-logo{max-width:150px;max-height:85px;object-fit:contain;display:block;margin:8px 0 12px}.product-pick{display:flex;gap:8px;align-items:end;margin-bottom:16px}.product-pick label{flex:1;min-width:0}.editor-intro{border-left:4px solid var(--brand)}.editor-actions{position:sticky;bottom:0;z-index:1;padding:12px;background:var(--bg);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow)}.paper{background:#fff;color:#192822;--invoice-accent:#226344}.paper small{color:#53645c}.paper[data-template=corporate] .paper-top{border-bottom:4px solid var(--invoice-accent);padding-bottom:14px}.paper[data-template=corporate] thead{background:var(--invoice-accent);color:white}.paper[data-template=contemporary] .paper-top{border-left:5px solid var(--invoice-accent);padding-left:14px}.paper[data-template=contemporary] thead{border-top:2px solid var(--invoice-accent);border-bottom:2px solid var(--invoice-accent)}.paper[data-template=minimal] h2{color:var(--invoice-accent)}.hero-price{font-size:20px;margin:14px 0}.hero-price strong{font-size:36px;color:var(--brand);letter-spacing:-.05em}.attention{font-size:14px;color:var(--brand);margin:14px 0 4px}.record-actions button{font-size:12px;padding:6px 9px;min-height:35px}td,th{border-color:var(--border)}:root[data-theme=dark]{--bg:#11221a;--surface:#20342a;--ink:#eef5f0;--muted:#b0c5b8;--border:#385544;--brand:#99d7b0;--soft:#2b4738;--shadow:none;color-scheme:dark}:root[data-theme=dark] .primary{background:#327b52;color:white;border-color:#327b52}:root[data-theme=dark] .notice{color:#a9dfba}:root[data-theme=dark] .notice.error{color:#ffada1}:root[data-theme=dark] .paper{color-scheme:light}:root[data-theme=dark] .paper th,:root[data-theme=dark] .paper td{border-color:#dce5de}.paper .summary .total{border-color:#c7d3cb}
+@media(max-width:1000px){.metrics,.setup-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-grid{grid-template-columns:1fr}.workspace-nav{margin-inline:-8px;padding-inline:8px}.layout{grid-template-columns:minmax(0,1fr) minmax(0,.9fr)}}
+@media(max-width:880px){.layout{grid-template-columns:1fr}.editor-actions{position:static}.paper{margin-top:5px}.dashboard-grid{gap:0}.statusbar{align-items:flex-start}main{padding:20px 16px}.workspace-head h1{font-size:29px}.section-heading{gap:10px}.metric{min-height:100px}}
+@media(max-width:540px){main{padding:18px 12px}.card{padding:14px}.workspace-head .actions{width:100%}.workspace-head .actions button{flex:1}.metrics{gap:8px}.metric strong{font-size:21px}.metric{padding:12px}.simple-row{flex-wrap:wrap;gap:7px}.simple-row>div:first-child{min-width:45%}.setup-steps{grid-template-columns:1fr}.setup-step{min-height:58px}.product-pick{flex-wrap:wrap}.product-pick label{min-width:100%}button{min-height:44px}.workspace-nav button{font-size:13px}.paper{padding:13px}#paper table{font-size:11px}#paper td,#paper th{padding:6px 3px}.editor-actions button{flex:1 1 43%;min-width:0}.grid{gap:12px}}
+@media print{html,body{background:#fff!important;color:#000!important}main{padding:0!important}header,.screen,.editor,#dashboard,#customers,#products,#payments,#reports,#records,#settings{display:none!important}#compose{display:block!important}.layout{display:block!important}.paper{border:0;box-shadow:none;padding:0!important;color:#000!important;overflow:visible!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}.paper tr{break-inside:avoid}.paper thead{display:table-header-group}}
+
 </style>
 <header><strong>Zero Issues Invoicing</strong><a href="/">Zero Issues home</a></header>
 <main>
 <section id="authPanel" class="card screen" aria-labelledby="authTitle">
 <h1 id="authTitle">Zero Issues Invoicing</h1>
-<p><strong>NZ$4.99 per month</strong></p>
-<p>Unlimited invoices. Save client and business details, then reuse a past invoice to bill the same client again.</p>
+<p class="hero-price"><strong>NZ$4.99</strong> / month</p>
+<h2>Professional invoices. Without the accounting headache.</h2><p>Unlimited invoices and customers, saved products, quotes, payment tracking and secure cloud storage.</p>
 <form id="signInForm">
 <label>Email address<input id="email" type="email" autocomplete="email" required></label>
 <p class="muted" style="margin-top:12px">Enter your email to sign up or sign in.</p>
@@ -39,15 +45,25 @@
 <div class="screen actions" style="justify-content:space-between;align-items:center;margin-bottom:12px"><small id="signedInEmail"></small><div class="actions"><button id="workspaceBilling">Manage subscription</button><button id="signOut">Sign out</button></div></div>
 <div id="workspaceBody">
 <section class="screen">
-<h1>Invoices</h1>
-<div class="actions" style="margin-bottom:12px"><button class="primary" id="newAtTop">+ New invoice</button></div>
-<nav aria-label="Invoicing workspace"><button data-tab="compose" aria-current="true">Invoice editor</button><button data-tab="records">Invoice history</button><button data-tab="settings">Business settings</button></nav>
-<p id="status" class="notice" role="status"></p>
+<div class="workspace-head"><div><h1 id="workspaceTitle">Dashboard</h1><p id="workspaceSubtitle" class="muted"></p></div><div class="actions"><button id="newQuoteTop">+ New quote</button><button class="primary" id="newAtTop">+ New invoice</button></div></div>
+<nav aria-label="Invoicing workspace" class="workspace-nav"><button data-tab="dashboard" aria-current="true">Overview</button><button data-tab="compose">Editor</button><button data-tab="records">Invoices &amp; quotes</button><button data-tab="customers">Customers</button><button data-tab="products">Products &amp; services</button><button data-tab="payments">Payments</button><button data-tab="reports">Reports</button><button data-tab="settings">Settings</button></nav>
+<div class="statusbar"><span id="saveIndicator" role="status">Ready</span><p id="status" class="notice" role="status"></p><button id="retrySave" hidden>Retry save</button></div>
 </section>
+<section id="dashboard" hidden>
+<div id="setupCard" class="card" hidden><div class="section-heading"><div><h2>Welcome to Zero Issues</h2><p class="muted">Get ready to send your first invoice.</p></div><span id="setupProgress" class="chip"></span></div><div id="setupSteps" class="setup-steps"></div></div>
+<div class="section-heading"><h2>At a glance</h2><label class="compact">Currency<select id="dashboardCurrency"></select></label></div>
+<div id="dashboardMetrics" class="metrics"></div>
+<div class="dashboard-grid"><div class="card"><div class="section-heading"><h2>Recent documents</h2><button data-go="records">View all</button></div><div id="recentList"></div></div><div class="card"><h2>Needs your attention</h2><div id="attentionList"></div><button id="runRecurring" hidden>Generate due recurring drafts</button><p class="muted spaced">Payment reminders open in your mail app for review before sending.</p></div></div>
+</section>
+<section id="customers" hidden><div class="card"><div class="section-heading"><h2>Customers</h2><button id="customerNew" class="primary">+ Add customer</button></div><label class="search-label">Search customers<input id="customerSearch" type="search" placeholder="Name, email or address"></label><div id="customerDirectory"></div></div><form id="directoryForm" class="card" hidden><h2 id="directoryHeading">Add customer</h2><div class="grid"><label>Name<input id="dirName" required maxlength="160"></label><label>Email<input id="dirEmail" type="email"></label><label>Country<select id="dirCountry"></select></label><label>Tax registration number<input id="dirTax"></label><label class="wide">Billing address<textarea id="dirAddress" rows="3"></textarea></label></div><div class="actions spaced"><button class="primary" type="submit">Save customer</button><button type="button" id="directoryCancel">Cancel</button></div></form></section>
+<section id="products" hidden><div class="card"><div class="section-heading"><h2>Saved products &amp; services</h2><button id="productNew" class="primary">+ Add product or service</button></div><p class="muted">Reuse descriptions, prices and tax settings when creating invoices.</p><label>Search products<input id="productSearch" type="search" placeholder="Name or description"></label><div id="productDirectory"></div></div><form id="productForm" class="card" hidden><h2 id="productHeading">Add product or service</h2><div class="grid"><label class="wide">Description<input id="productDescription" required maxlength="250"></label><label>Unit price<input id="productPrice" type="number" min="0" max="1000000000" step="0.0001" required></label><label>Currency<input id="productCurrency" list="currencies" maxlength="3" required pattern="[A-Za-z]{3}"></label><label>Tax rate (%)<input id="productRate" type="number" min="0" max="100" step="0.0001" required></label><label>Tax treatment<select id="productTreatment"><option>Taxable</option><option>Zero-rated</option><option>Exempt</option><option>Out of scope</option></select></label></div><div class="actions spaced"><button class="primary" type="submit">Save product</button><button type="button" id="productCancel">Cancel</button></div></form></section>
+<section id="payments" hidden><div class="card"><div class="section-heading"><h2>Payments received</h2><button data-go="records">Record a payment</button></div><div id="paymentOverview"></div></div></section>
+<section id="reports" hidden><div class="card"><div class="section-heading"><h2>Financial summary</h2><button id="reportExport">Export CSV</button></div><div class="grid"><label>From<input type="date" id="reportFrom"></label><label>To<input type="date" id="reportTo"></label><label>Currency<select id="reportCurrency"></select></label></div><p class="muted spaced">Invoice-date totals; payment receipts are reported separately by payment date. No currency conversion or tax-return calculation.</p><div id="reportMetrics" class="metrics"></div><div id="reportTax"></div></div></section>
 <section id="compose">
 <div class="layout">
 <form id="invoiceForm" class="editor">
-<div class="card"><h2>Invoice details</h2><div class="grid">
+<div class="card editor-intro"><div class="section-heading"><h2 id="editorHeading">New invoice</h2><span id="editorStage" class="chip">Draft</span></div><div class="grid"><label>Document type<select id="documentKind"><option value="invoice">Invoice</option><option value="quote">Quote</option><option value="credit">Credit note</option></select></label><label id="creditRefWrap" hidden>Original invoice<input id="creditRef" maxlength="60" placeholder="INV-0001"></label></div></div>
+<div class="card"><h2>Document details</h2><div class="grid">
 <label>Invoice number<input id="number" required maxlength="60"></label>
 <label>Currency<input id="currency" list="currencies" required maxlength="3" pattern="[A-Za-z]{3}" title="Three-letter currency code"></label>
 <label>Issue date<input id="issued" type="date" required></label>
@@ -66,15 +82,16 @@
 <label class="wide">Billing address<textarea id="customerAddress" rows="2"></textarea></label>
 <div class="wide"><button id="saveCustomer" type="button">Save customer</button></div>
 </div></div>
-<div class="card"><h2>Line items</h2><p class="muted">Set each line’s tax rate and treatment for the selected jurisdiction.</p><div id="lines"></div><button id="addLine" type="button">+ Add line</button></div>
+<div class="card"><h2>Line items</h2><p class="muted">Set each line’s tax rate and treatment for the selected jurisdiction.</p><div class="product-pick"><label>Use a saved product or service<select id="invoiceProduct"><option value="">Choose a saved item</option></select></label><button type="button" id="insertProduct">Add item</button></div><div id="lines"></div><button id="addLine" type="button">+ Add line</button></div>
 <div class="card"><h2>Notes and payment instructions</h2><label>Shown on the invoice<textarea id="notes" rows="3"></textarea></label></div>
-<div class="actions"><button class="primary" type="submit">Save invoice</button><button id="print" type="button">Print / Save PDF</button><button id="newInvoice" type="button">New invoice</button></div>
+<div class="card"><h2>Repeat billing</h2><div class="grid"><label>Repeat this invoice<select id="repeatInterval"><option value="">No recurrence</option><option value="weekly">Every week</option><option value="fortnightly">Every fortnight</option><option value="monthly">Every month</option></select></label><label>Next draft date<input id="repeatNext" type="date"></label></div><p class="muted">Due recurring invoices are created as drafts when you return to the app. Review them before sending; customers are not emailed automatically.</p></div>
+<div class="actions editor-actions"><button class="primary" id="saveFinal" type="submit">Save invoice</button><button id="saveDraft" type="button">Save draft</button><button id="print" type="button">Print / Save PDF</button><button id="emailDocument" type="button">Email draft</button><button id="newInvoice" type="button">New invoice</button></div>
 </form>
 <article id="paper" class="card paper scroll" aria-label="Invoice preview"></article>
 </div>
 </section>
 <section id="records" hidden>
-<div class="card"><h2>Saved invoices</h2><div class="actions"><button id="newFromHistory">New invoice</button><button id="csv">Export invoice register</button></div><div class="scroll" id="invoiceList"></div></div>
+<div class="card"><div class="section-heading"><h2>Saved documents</h2><div class="actions"><button id="newFromHistory">New invoice</button><button id="csv">Export invoice register</button></div></div><div class="grid filters"><label>Search<input id="invoiceSearch" type="search" placeholder="Invoice number or customer"></label><label>Filter<select id="invoiceFilter"><option value="all">All documents</option><option value="draft">Drafts</option><option value="invoice">Invoices</option><option value="quote">Quotes</option><option value="credit">Credit notes</option><option value="outstanding">Outstanding</option><option value="overdue">Overdue</option><option value="paid">Paid</option></select></label></div><div class="scroll" id="invoiceList"></div></div>
 <div class="card" id="paymentCard" hidden><h2>Record a payment</h2><form id="paymentForm" class="grid"><p class="wide" id="paymentSummary"></p><label>Payment date<input id="payDate" type="date" required></label><label>Amount<input id="payAmount" type="number" required></label><label class="wide">Reference<input id="payRef" maxlength="140"></label><div class="wide"><button type="submit" class="primary">Record payment</button> <button id="closePayment" type="button">Close</button></div></form><div class="scroll" id="paymentHistory"></div></div>
 </section>
 <section id="settings" hidden>
@@ -92,10 +109,11 @@
 <label>Payment terms (days)<input id="terms" type="number" min="0" max="365" step="1" required></label>
 <label class="wide">Default payment instructions<textarea id="defaultNotes" rows="3"></textarea></label>
 </div>
+<h2 class="settings-subheading">Invoice appearance</h2><div class="grid"><label>Template<select id="template"><option value="minimal">Minimal</option><option value="corporate">Corporate</option><option value="contemporary">Contemporary</option></select></label><label>Accent colour<input type="color" id="accent" value="#226344"></label><label class="wide">Business logo (PNG, JPEG or WebP, up to 200 KB)<input id="logoFile" type="file" accept="image/png,image/jpeg,image/webp"></label><div id="logoPreview" class="wide logo-preview" hidden></div><button type="button" id="removeLogo" hidden>Remove logo</button><label>Appearance<select id="theme"><option value="light">Light</option><option value="dark">Dark</option><option value="system">Use device preference</option></select></label></div>
 <p class="muted" style="margin-top:12px">Country selection offers optional rate presets for New Zealand, Australia and the United Kingdom. Confirm tax treatment before invoicing. For other jurisdictions, enter the applicable local tax label and rate.</p>
 <div class="actions"><button class="primary" type="submit">Save business settings</button><button id="applyPreset" type="button">Apply country preset</button></div>
 </form>
-<div class="card"><h2>Data export</h2><button id="backup">Download a copy of my data</button></div>
+<div class="card"><h2>Data export</h2><button id="backup">Download a copy of my data</button><p class="muted spaced">Your export contains customer and financial information. Keep it somewhere secure.</p></div>
 </section>
 <datalist id="currencies"></datalist>
 </div>
@@ -110,9 +128,9 @@ const regionNames = new Intl.DisplayNames(['en'], {type:'region'});
 const currencyNames = new Intl.DisplayNames(['en'], {type:'currency'});
 const currencies = Intl.supportedValuesOf('currency');
 const preset = {NZ:['NZD','GST',15],AU:['AUD','GST',10],GB:['GBP','VAT',20]};
-const defaults = {businessName:'',businessEmail:'',businessCountry:'NZ',businessTax:'',businessAddress:'',defaultCurrency:'NZD',defaultTaxLabel:'GST',defaultRate:0,terms:7,defaultNotes:''};
-const settingsFields = Object.keys(defaults);
-const invoiceFields = ['number','currency','issued','due','jurisdiction','pricing','title','taxLabel','customerName','customerEmail','customerCountry','customerTax','customerAddress','notes'];
+const defaults = {businessName:'',businessEmail:'',businessCountry:'NZ',businessTax:'',businessAddress:'',defaultCurrency:'NZD',defaultTaxLabel:'GST',defaultRate:0,terms:7,defaultNotes:'',template:'minimal',accent:'#226344',theme:'light',logo:'',products:[],setupDismissed:false};
+const settingsFields = Object.keys(defaults).filter(k=>!['logo','products','setupDismissed'].includes(k));
+const invoiceFields = ['number','currency','issued','due','jurisdiction','pricing','title','taxLabel','customerName','customerEmail','customerCountry','customerTax','customerAddress','notes','creditRef','repeatInterval','repeatNext'];
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const blank = () => ({version:1,settings:{...defaults},customers:[],invoices:[],sequence:1});
 const emptyLine = rate => ({description:'',quantity:'1',price:'0',rate:String(rate),treatment:'Taxable'});
@@ -120,7 +138,7 @@ const uid = () => globalThis.crypto?.randomUUID?.() ?? Date.now().toString(36)+M
 let state = blank(), editing = null, lineItems = [], draftSeller = {}, paymentInvoice = null, baseline = '';
 let activeCustomer = '';
 function message(text, error=false) { $('status').textContent=text; $('status').classList.toggle('error',error); }
-let account = null, readyAccount = null, loadingAccount = null, busy = false;
+let account = null, readyAccount = null, loadingAccount = null, busy = false, storedProfile=null;
 const client = window.supabase?.createClient(
   'https://zbefujcnvjcvcmplxokz.supabase.co',
   'sb_publishable_APTmp9kmFnZt6Yd1uMGCTg_mejRc9qm',
@@ -149,14 +167,14 @@ async function listRows(table,fields,userId) {
 async function loadAccount(session) {
   const id=session?.user.id??null;
   if(id && (readyAccount===id||loadingAccount===id)) return;
-  account=id; readyAccount=null; loadingAccount=id;
+  account=id; readyAccount=null; loadingAccount=id;lastVerified=0;lastPlan=null;clearTimeout(autoTimer);clearTimeout(recoveryTimer);
   $('workspace').hidden=true; $('authPanel').hidden=false;
   $('signInForm').hidden=Boolean(id);
   $('authSignOut').hidden=!id;
   $('retryLoad').hidden=true;
   $('billingActions').hidden=true;
   if(!id) {
-    state=blank(); paymentInvoice=null; $('paymentCard').hidden=true;
+    state=blank();storedProfile=null; paymentInvoice=null; $('paymentCard').hidden=true;
     resetInvoice(); $('invoiceList').replaceChildren();
     return;
   }
@@ -176,11 +194,12 @@ async function loadAccount(session) {
     ]);
     if(account!==id) return;
     const records=invoices.map(row=>({...row.document,id:row.id,number:row.number}));
-    state={version:1,settings:{...defaults,...profile?.settings},customers:customers.map(row=>({...row.details,id:row.id})),invoices:records,sequence:invoiceSequence(records)};
+    storedProfile=profile?.settings??null;state={version:1,settings:{...defaults,...profile?.settings},customers:customers.map(row=>({...row.details,id:row.id})),invoices:records,sequence:invoiceSequence(records)};
     readyAccount=id; paymentInvoice=null; $('paymentCard').hidden=true;
-    resetInvoice(); show('compose'); message('');
+    resetInvoice(); restoreDraft(); applyTheme(); show('dashboard'); message('');
     $('signedInEmail').textContent=session.user.email??'';
     $('workspace').hidden=false; $('authPanel').hidden=true;
+    if(dueRecurring().length)setTimeout(()=>{if(readyAccount===id&&!busy)generateRecurring();},1000);
   } catch {
     if(account===id) {
       authMessage('Could not check your subscription or load your records. Please try again.');
@@ -193,11 +212,15 @@ async function loadAccount(session) {
 async function persist(next) {
   const id=readyAccount;
   if(busy||!id||account!==id) return false;
+  if(!navigator.onLine){message('You are offline. Your edits are retained in this tab. Reconnect and retry.',true);setSaveIndicator('Offline');$('retrySave').hidden=false;return false;}
   busy=true; $('workspaceBody').inert=true; $('signOut').disabled=true;
-  message('Saving…');
+  message('Saving…');setSaveIndicator('Saving…');
   try {
+    const plan=await verifyAccessForSave();
+    if(!plan.active) throw Object.assign(new Error('Subscription verification required'),{code:'SUBSCRIPTION'});
+    if(account!==id||readyAccount!==id) return false;
     if(next.settings!==state.settings) {
-      requireSuccess(await client.from('invoicing_profiles').upsert({user_id:id,settings:next.settings}));
+      if(storedProfile===null){requireSuccess(await client.from('invoicing_profiles').insert({user_id:id,settings:next.settings}));}else{const saved=requireSuccess(await client.from('invoicing_profiles').update({settings:next.settings}).eq('user_id',id).eq('settings',JSON.stringify(storedProfile)).select('user_id').maybeSingle());if(!saved){message('Settings changed on another device. Keep a copy of your edits and reload before saving.',true);return false;}}storedProfile=next.settings;
     } else {
       const isInvoice=next.invoices!==state.invoices;
       const table=isInvoice?'invoicing_invoices':'invoicing_customers';
@@ -226,9 +249,9 @@ async function persist(next) {
       }
     }
     if(account!==id||readyAccount!==id) return false;
-    state=next; return true;
+    state=next; setSaveIndicator('All changes saved'); refreshCurrentView(); return true;
   } catch(error) {
-    if(account===id) message(error.code==='23505'?'That invoice number is already in use. Choose another number or reload.':'Could not save to Supabase. Your edits are still here.',true);
+    if(account===id) {setSaveIndicator('Not saved');message(error.code==='23505'?'That document number is already in use. Choose another number or reload.':error.code==='SUBSCRIPTION'?'Your subscription needs attention. Your edits are still here.':'Could not save to Supabase. Your edits are still here. Check your connection and retry.',true);$('retrySave').hidden=false;}
     return false;
   } finally {
     busy=false; $('workspaceBody').inert=false; $('signOut').disabled=false;
@@ -236,7 +259,8 @@ async function persist(next) {
 }
 async function signOut() {
   if(busy) return;
-  if(readyAccount&&fingerprint()!==baseline&&!confirm('Sign out and discard unsaved invoice edits?')) return;
+  if(readyAccount&&(fingerprint()!==baseline||settingsDraftExists())&&!confirm('Sign out and discard unsaved edits on this device? Save first if you want to keep them.')) return;
+  clearRecovery();clearSettingsDraft();
   const {error}=await client.auth.signOut({scope:'local'});
   if(error) {
     if(readyAccount) message('Could not sign out. Try again.',true);
@@ -276,7 +300,9 @@ function startAuth() {
   client.auth.onAuthStateChange((event,session)=>setTimeout(()=>loadAccount(session),0));
 }
 async function checkBilling(action) {
-  return requireSuccess(await client.functions.invoke('invoicing-billing', {body:{action}}));
+  const result=requireSuccess(await client.functions.invoke('invoicing-billing', {body:{action}}));
+  if(action==='status') {lastVerified=result.active?Date.now():0; lastPlan=result;}
+  return result;
 }
 
 function showSubscription(plan) {
@@ -316,7 +342,12 @@ $('subscribe').onclick = event => billingAction('checkout', event.currentTarget)
 $('billingPortal').onclick = event => billingAction('portal', event.currentTarget);
 $('workspaceBilling').onclick = event => billingAction('portal', event.currentTarget);
 
-let refreshingAccess = false;
+let refreshingAccess = false, lastVerified=0, lastPlan=null, verifyingPromise=null;
+async function verifyAccessForSave(){
+ if(lastPlan?.active&&Date.now()-lastVerified<150000)return lastPlan;
+ if(!verifyingPromise)verifyingPromise=checkBilling('status').finally(()=>{verifyingPromise=null;});
+ return verifyingPromise;
+}
 async function refreshBillingAccess() {
   const id = readyAccount;
   if (!id || document.hidden || refreshingAccess) return;
@@ -326,6 +357,8 @@ async function refreshBillingAccess() {
     if (id === readyAccount && !plan.active) {
       const {data} = await client.auth.getSession();
       if (readyAccount !== id || data.session?.user.id !== id) return;
+      rememberDraft();
+      if(fingerprint()!==baseline){message('Subscription access needs attention. Save is paused; your draft is retained in this tab.',true);return;}
       readyAccount = null;
       await loadAccount(data.session);
     }
@@ -360,43 +393,49 @@ function amounts(line,inv) {
   const net=inv.pricing==='inclusive' ? entry-tax : entry;
   return {net,tax,total:net+tax};
 }
-function totals(inv) {
-  const sum={net:0,tax:0,total:0,paid:0,balance:0};
-  for(const line of inv.lines) { const a=amounts(line,inv); sum.net+=a.net; sum.tax+=a.tax; sum.total+=a.total; }
+function rawTotals(inv) {
+  const sum={net:0,tax:0,total:0,paid:0,balance:0,credited:0};
+  for(const line of inv.lines??[]) { const a=amounts(line,inv); sum.net+=a.net; sum.tax+=a.tax; sum.total+=a.total; }
   sum.paid=(inv.payments??[]).reduce((n,p)=>n+p.amount,0);
-  sum.balance=sum.total-sum.paid;
-  return sum;
+  sum.balance=sum.total-sum.paid;return sum;
 }
+function creditsFor(inv,skipId=null){if(kindOf(inv)!=='invoice')return 0;return state.invoices.filter(c=>c.id!==skipId&&kindOf(c)==='credit'&&c.stage!=='draft'&&c.currency===inv.currency&&(c.creditInvoiceId?c.creditInvoiceId===inv.id:String(c.creditRef||'').toLowerCase()===String(inv.number||'').toLowerCase())).reduce((n,c)=>n+rawTotals(c).total,0);}
+function totals(inv){const t=rawTotals(inv);if(kindOf(inv)==='invoice'){t.credited=creditsFor(inv);t.balance=t.total-t.paid-t.credited;}return t;}
 function collect() {
   const values=readFields(invoiceFields);
   values.currency=values.currency.toUpperCase();
-  return {...values,id:editing,seller:draftSeller,lines:lineItems.map(item=>({...item})),payments:state.invoices.find(i=>i.id===editing)?.payments??[]};
+  const existing=state.invoices.find(i=>i.id===editing);
+  return {...values,id:editing,kind:$('documentKind').value,stage:editing?(existing?.stage??'issued'):'draft',seller:draftSeller,lines:lineItems.map(item=>({...item})),payments:existing?.payments??[],...(existing?.creditInvoiceId?{creditInvoiceId:existing.creditInvoiceId}:{}),...(existing?.recurringSource?{recurringSource:existing.recurringSource,recurringDate:existing.recurringDate}:{})};
 }
 function fingerprint() { return JSON.stringify(collect()); }
 function show(tab) {
-  ['compose','records','settings'].forEach(id=>$(id).hidden=id!==tab);
+  currentTab=tab;
+  ['dashboard','compose','records','customers','products','payments','reports','settings'].forEach(id=>$(id).hidden=id!==tab);
+  $('workspaceTitle').textContent=tabNames[tab];$('workspaceSubtitle').textContent=tab==='dashboard'?(state.settings.businessName||'Your business at a glance'):'';
   document.querySelectorAll('[data-tab]').forEach(btn=>btn.setAttribute('aria-current',String(btn.dataset.tab===tab)));
   if(tab==='records') renderRecords();
-  if(tab==='settings') putFields(settingsFields,state.settings);
+  if(tab==='settings'){restoreSettingsDraft();renderLogo();}
+  refreshCurrentView();
 }
 document.querySelectorAll('[data-tab]').forEach(button=>button.onclick=()=>show(button.dataset.tab));
-function resetInvoice() {
-  editing=null; activeCustomer='';
+function resetInvoice(kind='invoice') {
+  editing=null; activeCustomer=''; $('documentKind').value=kind;
+  updateEditorKind();
   const s=state.settings;
   draftSeller={...s};
-  let sequence=state.sequence;
-  while(state.invoices.some(i=>i.number.toLowerCase()===('INV-'+String(sequence).padStart(4,'0')).toLowerCase())) sequence++;
-  putFields(invoiceFields,{number:'INV-'+String(sequence).padStart(4,'0'),currency:s.defaultCurrency,issued:localDate(),due:localDate(Number(s.terms)),jurisdiction:s.businessCountry,pricing:'exclusive',title:'Invoice',taxLabel:s.defaultTaxLabel,notes:s.defaultNotes,customerCountry:s.businessCountry});
+  putFields(invoiceFields,{number:nextNumber(kind),currency:s.defaultCurrency,issued:localDate(),due:localDate(Number(s.terms)),jurisdiction:s.businessCountry,pricing:'exclusive',title:documentTitle(kind),taxLabel:s.defaultTaxLabel,notes:s.defaultNotes,customerCountry:s.businessCountry});
   lineItems=[emptyLine(s.defaultRate)];
-  renderLines(); renderCustomers(); renderPaper(); baseline=fingerprint();
+  $('repeatInterval').value='';$('repeatNext').value='';$('creditRef').value='';renderLines(); renderCustomers(); renderProductOptions();renderPaper(); baseline=fingerprint();updateEditorKind();
 }
-function newInvoice() {
-  if(fingerprint()!==baseline&&!confirm('Discard unsaved invoice changes?')) return;
-  resetInvoice(); show('compose'); message('');
+function newInvoice(kind='invoice') {
+  if(typeof kind!=='string')kind='invoice';
+  if(fingerprint()!==baseline&&!confirm('Discard unsaved document changes? Save a draft first to keep them.')) return;
+  clearRecovery();resetInvoice(kind); show('compose'); message('');
 }
 $('newInvoice').onclick=newInvoice;
 $('newAtTop').onclick=newInvoice;
 $('newFromHistory').onclick=newInvoice;
+$('newQuoteTop').onclick=()=>newInvoice('quote');
 function renderCustomers() {
   $('customerPicker').innerHTML='<option value="">Choose a customer</option>'+state.customers.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.customerName)+'</option>').join('');
   $('customerPicker').value=activeCustomer;
@@ -443,13 +482,15 @@ $('invoiceForm').addEventListener('input',renderPaper);
 $('invoiceForm').addEventListener('change',renderPaper);
 function renderPaper() {
   const i=collect(), s=i.seller, t=totals(i), m=n=>esc(money(n,i.currency));
+  $('paper').dataset.template=['minimal','corporate','contemporary'].includes(s.template)?s.template:'minimal';
+  $('paper').style.setProperty('--invoice-accent',validAccent(s.accent));
   const from=[s.businessName||'Your business',s.businessAddress,region(s.businessCountry),s.businessEmail,s.businessTax&&i.taxLabel+' ID '+s.businessTax].filter(Boolean).join('\n');
   const to=[i.customerName||'Customer name',i.customerAddress,region(i.customerCountry),i.customerEmail,i.customerTax&&'Tax ID '+i.customerTax].filter(Boolean).join('\n');
-  $('paper').innerHTML=`<div class="paper-top"><div><h2>${esc(i.title||'Invoice')}</h2><p>${esc(i.number)}</p></div><div><p><strong>Issued</strong> ${esc(i.issued)}<br><strong>Due</strong> ${esc(i.due)}<br>${esc(i.currency)}${i.jurisdiction?' · '+esc(region(i.jurisdiction)):''}</p></div></div>
+  $('paper').innerHTML=`<div class="paper-top"><div>${safeLogo(s.logo)?`<img class="paper-logo" alt="Business logo" src="${esc(s.logo)}">`:''}<h2>${esc(i.title||documentTitle(i.kind))}</h2><p>${esc(i.number)}${i.kind==='credit'&&i.creditRef?' · Against '+esc(i.creditRef):''}</p></div><div><p><strong>Issued</strong> ${esc(i.issued)}<br><strong>Due</strong> ${esc(i.due)}<br>${esc(i.currency)}${i.jurisdiction?' · '+esc(region(i.jurisdiction)):''}</p></div></div>
 <div class="grid"><div><small>FROM</small><p>${esc(from)}</p></div><div><small>BILL TO</small><p>${esc(to)}</p></div></div>
 <table><thead><tr><th>Description</th><th>Qty</th><th class="money">Unit price</th><th class="money">${esc(i.taxLabel)}</th><th class="money">Amount</th></tr></thead>
 <tbody>${i.lines.map(line=>{const a=amounts(line,i);return `<tr><td>${esc(line.description||'Service or product')}<br><small>${esc(line.treatment==='Taxable'?line.rate+'%':line.treatment)}</small></td><td>${esc(line.quantity)}</td><td class="money">${esc(line.price)}</td><td class="money">${m(a.tax)}</td><td class="money">${m(a.total)}</td></tr>`;}).join('')}</tbody></table>
-<div class="summary"><div><span>Subtotal before tax</span><span>${m(t.net)}</span></div><div><span>${esc(i.taxLabel)}</span><span>${m(t.tax)}</span></div><div class="total"><span>Total</span><span>${m(t.total)}</span></div>${t.paid?'<div><span>Paid</span><span>'+m(t.paid)+'</span></div><div class="total"><span>Balance due</span><span>'+m(t.balance)+'</span></div>':''}</div>
+<div class="summary"><div><span>Subtotal before tax</span><span>${m(t.net)}</span></div><div><span>${esc(i.taxLabel)}</span><span>${m(t.tax)}</span></div><div class="total"><span>Total</span><span>${m(t.total)}</span></div>${t.paid?'<div><span>Paid</span><span>'+m(t.paid)+'</span></div>':''}${t.credited?'<div><span>Credit notes</span><span>'+m(t.credited)+'</span></div>':''}${(t.paid||t.credited)&&kindOf(i)==='invoice'?'<div class="total"><span>'+(t.balance<0?'Credit / refund due':'Balance due')+'</span><span>'+m(Math.abs(t.balance))+'</span></div>':''}</div>
 ${i.notes?'<p>'+esc(i.notes)+'</p>':''}`;
 }
 function validateInvoice(i) {
@@ -457,28 +498,23 @@ function validateInvoice(i) {
   if(!i.seller.businessName) { message('Add your business name in Business settings first.',true); return false; }
   if(!i.customerName||!i.number||!i.title||!i.taxLabel||i.lines.some(line=>!line.description.trim())) { message('Complete the invoice and line descriptions.',true); return false; }
   if(!i.jurisdiction) { message('Choose a tax jurisdiction.',true); return false; }
+  if(i.kind==='credit'&&!i.creditRef.trim()){message('Enter the original invoice number for this credit note.',true);return false;}
+  if(i.kind==='invoice'&&i.repeatInterval&&(!i.repeatNext||i.repeatNext<=i.issued)){message('Choose a next recurring draft date after the issue date.',true);return false;}
   if(i.due<i.issued) { message('The due date must be on or after the issue date.',true); return false; }
   if(state.invoices.some(other=>other.id!==i.id&&other.number.toLowerCase()===i.number.toLowerCase())) { message('That invoice number is already in use.',true); return false; }
   const t=totals(i);
-  if(!Number.isSafeInteger(t.total)||t.balance<0) { message('The invoice total must be within range and cover recorded payments.',true); return false; }
-  if(i.payments.length&&state.invoices.find(other=>other.id===i.id).currency!==i.currency) { message('Reverse the recorded payments before changing currency.',true); return false; }
+  if(!Number.isSafeInteger(t.total)||t.total<0) {message('The document total must be within range.',true);return false;}
+  if(kindOf(i)==='credit'){const source=state.invoices.find(x=>isIssuedInvoice(x)&&x.number.toLowerCase()===i.creditRef.toLowerCase());if(!source||source.currency!==i.currency){message('Choose an existing invoice in the same currency for this credit note.',true);return false;}if(t.total<=0||t.total+creditsFor(source,i.id)>rawTotals(source).total){message('Credit notes cannot exceed the original invoice total.',true);return false;}i.creditInvoiceId=source.id;}
+  if(kindOf(i)==='invoice'){const existing=state.invoices.find(x=>x.id===i.id);if(existing&&creditsFor(existing)>0&&(existing.currency!==i.currency||existing.number!==i.number)){message('The currency and number cannot change after a credit note is issued.',true);return false;}if(t.balance<0&&(!existing||rawTotals(existing).total!==t.total)){message('The invoice total would not cover existing payments and credit notes.',true);return false;}}
+  if(i.payments.length&&state.invoices.find(other=>other.id===i.id)?.currency!==i.currency) { message('Reverse the recorded payments before changing currency.',true); return false; }
   return true;
 }
-$('invoiceForm').onsubmit=async event=>{
-  event.preventDefault();
-  const i=collect();
-  if(!validateInvoice(i)) return;
-  const existing=editing!==null;
-  i.id=editing??uid();
-  const invoices=existing ? state.invoices.map(item=>item.id===editing?i:item) : [...state.invoices,i];
-  const match=/^INV-(\d+)$/i.exec(i.number);
-  const next=match&&Number.isSafeInteger(Number(match[1])+1)?Math.max(state.sequence,Number(match[1])+1):state.sequence;
-  if(await persist({...state,invoices,sequence:next})) { editing=i.id; baseline=fingerprint(); renderPaper(); message(i.number+' saved.'); }
-};
+$('invoiceForm').onsubmit=async event=>{event.preventDefault();await saveDocument(false);};
+$('saveDraft').onclick=()=>saveDocument(true);
 $('print').onclick=()=>{ const i=collect(); if(validateInvoice(i)) { renderPaper(); window.print(); } };
 $('settingsForm').onsubmit=async event=>{
   event.preventDefault();
-  const s=readFields(settingsFields);
+  const s={...state.settings,...readFields(settingsFields),logo:pendingLogo};
   if(!s.businessName||!s.businessCountry||!s.defaultTaxLabel) { message('Enter your business name, country and tax label.',true); return; }
   s.defaultCurrency=s.defaultCurrency.toUpperCase();
   if(!await persist({...state,settings:s})) return;
@@ -487,7 +523,7 @@ $('settingsForm').onsubmit=async event=>{
     draftSeller={...s};
     if(wasClean) resetInvoice(); else renderPaper();
   }
-  message('Business settings saved.');
+  applyTheme();clearSettingsDraft();message('Business settings saved.');
 };
 $('applyPreset').onclick=()=>{
   const p=preset[$('businessCountry').value];
@@ -496,39 +532,20 @@ $('applyPreset').onclick=()=>{
   message('Preset filled in. Save business settings to apply it to new invoices.');
 };
 function invoiceStatus(i,t) {
-  if(t.balance===0) return t.total===0?'No balance':'Paid';
+  if(i.stage==='draft')return 'Draft';
+  if(kindOf(i)==='quote')return 'Quote';
+  if(kindOf(i)==='credit')return 'Credit note';
+  if(t.balance<0)return 'Credit balance';
+  if(t.balance===0) return t.total===0?'No balance':t.credited?'Settled':'Paid';
   if(i.due<localDate()) return t.paid?'Part paid · Overdue':'Overdue';
   return t.paid?'Part paid':'Unpaid';
 }
-function renderRecords() {
-  if(!state.invoices.length) { $('invoiceList').innerHTML='<p class="muted" style="margin-top:16px">Saved invoices will appear here.</p>'; return; }
-  $('invoiceList').innerHTML='<table><thead><tr><th>Invoice</th><th>Customer</th><th>Due</th><th>Total</th><th>Balance</th><th>Status</th><th>Actions</th></tr></thead><tbody>'+[...state.invoices].reverse().map(i=>{
-    const t=totals(i);
-    return `<tr><td data-label="Invoice">${esc(i.number)}</td><td data-label="Customer">${esc(i.customerName)}</td><td data-label="Due">${esc(i.due)}</td><td data-label="Total">${esc(money(t.total,i.currency))}</td><td data-label="Balance">${esc(money(t.balance,i.currency))}</td><td data-label="Status">${invoiceStatus(i,t)}</td><td><div class="actions"><button data-action="open" data-id="${esc(i.id)}">Open</button><button data-action="copy" data-id="${esc(i.id)}">Duplicate</button><button data-action="payment" data-id="${esc(i.id)}">Payments</button></div></td></tr>`;
-  }).join('')+'</tbody></table>';
-}
-$('invoiceList').onclick=event=>{
-  const button=event.target.closest('[data-action]');
-  if(!button) return;
-  const i=state.invoices.find(item=>item.id===button.dataset.id);
-  if(!i) return;
-  if(button.dataset.action==='payment') { paymentInvoice=i.id; openPayments(i); return; }
-  if(fingerprint()!==baseline&&!confirm('Discard unsaved invoice changes?')) return;
-  if(button.dataset.action==='copy') {
-    resetInvoice();
-    const dates=readFields(['number','issued','due']);
-    putFields(invoiceFields,{...i,...dates});
-  } else {
-    editing=i.id; draftSeller={...i.seller}; putFields(invoiceFields,i);
-  }
-  activeCustomer=''; lineItems=i.lines.map(line=>({...line})); renderCustomers();renderLines();renderPaper();
-  if(editing) baseline=fingerprint();
-  show('compose');message(button.dataset.action==='copy'?'Invoice duplicated as a new draft.':'');
-};
+function renderRecords() {renderDocumentRecords();}
+$('invoiceList').onclick=event=>{const button=event.target.closest('[data-action]');if(button)handleRecordAction(button.dataset.action,button.dataset.id);};
 function openPayments(i) {
   const t=totals(i), f=factor(i.currency);
   $('paymentCard').hidden=false;
-  $('paymentSummary').textContent=i.number+' · Balance '+money(t.balance,i.currency);
+  $('paymentSummary').textContent=i.number+' · '+(t.balance<0?'Credit / refund due '+money(-t.balance,i.currency):'Balance '+money(t.balance,i.currency));
   $('payDate').value=localDate(); $('payRef').value='';
   $('payAmount').min=1/f; $('payAmount').step=1/f; $('payAmount').max=t.balance/f; $('payAmount').value=t.balance>0?t.balance/f:'';
   $('paymentForm').querySelectorAll('input,button[type=submit]').forEach(el=>el.disabled=t.balance<=0);
@@ -547,16 +564,16 @@ async function savePayments(i,payments) {
 $('paymentForm').onsubmit=async event=>{
   event.preventDefault();
   const i=state.invoices.find(item=>item.id===paymentInvoice);
-  if(!i) return;
+  if(!i||!isIssuedInvoice(i)) return;
   const amount=rounding(Number($('payAmount').value)*factor(i.currency));
   if(amount<=0||amount>totals(i).balance) { message('Enter a payment within the outstanding balance.',true); return; }
-  if(await savePayments(i,[...i.payments,{id:uid(),amount,date:$('payDate').value,reference:$('payRef').value.trim()}])) message('Payment recorded.');
+  if(await savePayments(i,[...(i.payments??[]),{id:uid(),amount,date:$('payDate').value,reference:$('payRef').value.trim()}])) message('Payment recorded.');
 };
 $('paymentHistory').onclick=async event=>{
   const button=event.target.closest('[data-payment]');
   if(!button||!confirm('Reverse this recorded payment?')) return;
   const i=state.invoices.find(item=>item.id===paymentInvoice);
-  if(await savePayments(i,i.payments.filter(p=>p.id!==button.dataset.payment))) message('Payment reversed.');
+  if(i&&isIssuedInvoice(i)&&await savePayments(i,(i.payments??[]).filter(p=>p.id!==button.dataset.payment))) message('Payment reversed.');
 };
 function download(name,content,type) {
   const url=URL.createObjectURL(new Blob([content],{type}));
@@ -566,16 +583,96 @@ $('backup').onclick=()=>download('Zero_Issues_Backup_'+localDate()+'.json',JSON.
 $('csv').onclick=()=>{
   const cell=value=>{const string=String(value);return '"'+(/^[\s]*[=+\-@\t\r]/.test(string)?"'":"")+string.replace(/"/g,'""')+'"';};
   const rows=[['Invoice','Customer','Issued','Due','Currency','Subtotal','Tax','Total','Paid','Balance','Status']];
-  for(const i of state.invoices) {
+  for(const i of state.invoices.filter(isIssuedInvoice)) {
     const t=totals(i), f=factor(i.currency);
     rows.push([i.number,i.customerName,i.issued,i.due,i.currency,t.net/f,t.tax/f,t.total/f,t.paid/f,t.balance/f,invoiceStatus(i,t)]);
   }
   download('Invoice_Register_'+localDate()+'.csv',rows.map(row=>row.map(cell).join(',')).join('\r\n'),'text/csv');
 };
+const tabNames={dashboard:'Dashboard',compose:'Document editor',records:'Invoices & quotes',customers:'Customers',products:'Products & services',payments:'Payments',reports:'Reports',settings:'Settings'};
+let currentTab='dashboard', pendingLogo='', directoryEditing=null, productEditing=null, recoveryAvailable=true, recoveryTimer=null, autoTimer=null, recurrenceRunning=false;
+let lastRetry=null;
+const kindOf=i=>['invoice','quote','credit'].includes(i.kind)?i.kind:'invoice';
+const isIssuedInvoice=i=>kindOf(i)==='invoice'&&i.stage!=='draft';
+const documentTitle=kind=>({invoice:'Invoice',quote:'Quote',credit:'Credit note'})[kind]||'Invoice';
+const productItems=()=>Array.isArray(state.settings.products)?state.settings.products:[];
+const validAccent=v=>/^#[0-9a-f]{6}$/i.test(v||'')?v:'#226344';
+const safeLogo=v=>typeof v==='string'&&v.length<300000&&/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(v);
+function nextNumber(kind='invoice') {const prefix={invoice:'INV',quote:'QUO',credit:'CR'}[kind]||'INV';let next=1;for(const i of state.invoices){const match=new RegExp('^'+prefix+'-(\\d+)$','i').exec(i.number);if(match&&Number.isSafeInteger(Number(match[1])+1))next=Math.max(next,Number(match[1])+1);}return prefix+'-'+String(next).padStart(4,'0');}
+function setSaveIndicator(text){$('saveIndicator').textContent=text;$('saveIndicator').dataset.state=text==='All changes saved'?'saved':text==='Not saved'||text==='Offline'?'error':'normal';if(text==='All changes saved')$('retrySave').hidden=true;}
+function applyTheme(){const theme=state.settings.theme;document.documentElement.dataset.theme=theme==='dark'||theme==='system'&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',applyTheme);
+function updateEditorKind(){const kind=$('documentKind').value, existing=state.invoices.find(i=>i.id===editing);const final=existing&&existing.stage!=='draft';$('editorHeading').textContent=(editing?'Edit ':'New ')+documentTitle(kind).toLowerCase();$('editorStage').textContent=final?'Saved':'Draft';$('saveFinal').textContent=final?'Save changes':kind==='quote'?'Save quote':kind==='credit'?'Save credit note':'Save invoice';$('saveDraft').hidden=Boolean(final);$('documentKind').disabled=Boolean(existing);$('creditRefWrap').hidden=kind!=='credit';$('repeatInterval').disabled=kind!=='invoice';$('repeatNext').disabled=kind!=='invoice'||!$('repeatInterval').value;}
+$('documentKind').onchange=()=>{const k=$('documentKind').value; $('number').value=nextNumber(k);$('title').value=documentTitle(k);if(k!=='invoice'){$('repeatInterval').value='';$('repeatNext').value='';}updateEditorKind();renderPaper();markDirty();};
+$('repeatInterval').onchange=()=>{if($('repeatInterval').value&&!$('repeatNext').value)$('repeatNext').value=advanceDate($('issued').value||localDate(),$('repeatInterval').value,1);updateEditorKind();};
+function recoveryKey(){return readyAccount?'zero-issues-draft-v2:'+readyAccount:null;}
+function clearRecovery(){const key=recoveryKey();if(key)try{sessionStorage.removeItem(key);}catch{};clearTimeout(recoveryTimer);clearTimeout(autoTimer);recoveryAvailable=true;}
+function rememberDraft(){const key=recoveryKey();if(!key)return;if(fingerprint()===baseline){try{sessionStorage.removeItem(key);}catch{};return;}try{sessionStorage.setItem(key,JSON.stringify({document:collect(),baseline,at:Date.now()}));recoveryAvailable=true;setSaveIndicator('Draft retained in this tab');}catch{recoveryAvailable=false;setSaveIndicator('Unsaved changes');}}
+function restoreDraft(){const key=recoveryKey();if(!key)return;try{const raw=sessionStorage.getItem(key);if(!raw)return;const saved=JSON.parse(raw);const doc=saved.document;if(!doc||!Array.isArray(doc.lines))return;if(doc.id&&!state.invoices.some(i=>i.id===doc.id)){doc.id=null;}if(doc.id){const latest=state.invoices.find(i=>i.id===doc.id);loadDocument(latest);if(saved.baseline!==baseline){editing=null;doc.id=null;doc.payments=[];doc.number=nextNumber(kindOf(doc));message('Recovered edits as a new draft because the saved document changed on another device.',true);}}else{resetInvoice(kindOf(doc));}editing=doc.id??null;draftSeller={...doc.seller};$('documentKind').value=kindOf(doc);putFields(invoiceFields,doc);lineItems=doc.lines.map(l=>({...l}));renderLines();renderCustomers();renderPaper();updateEditorKind();setSaveIndicator('Recovered unsaved draft');}catch{setSaveIndicator('Draft recovery unavailable');}}
+function markDirty(){if(!readyAccount||busy)return;clearTimeout(recoveryTimer);clearTimeout(autoTimer);setSaveIndicator('Unsaved changes');recoveryTimer=setTimeout(rememberDraft,250);const saved=state.invoices.find(i=>i.id===editing);const doc=collect();if(saved?.stage==='draft'||!saved&&doc.customerName&&doc.lines.some(l=>l.description.trim())){autoTimer=setTimeout(async()=>{if(!busy&&readyAccount&&fingerprint()!==baseline)await saveDocument(true,true);},3000);}}
+$('invoiceForm').addEventListener('input',markDirty);$('invoiceForm').addEventListener('change',markDirty);$('lines').addEventListener('click',markDirty);$('addLine').addEventListener('click',markDirty);$('customerPicker').addEventListener('change',markDirty);
+window.addEventListener('offline',()=>{rememberDraft();setSaveIndicator('Offline');});window.addEventListener('online',()=>{if(readyAccount){message('Connection restored. You can retry saving.');$('retrySave').hidden=!lastRetry;}});
+$('retrySave').onclick=()=>{if(lastRetry)lastRetry();else message('Return to your document and choose Save.');};
+async function saveDocument(asDraft=false,quiet=false){if(busy||!readyAccount)return false;const doc=collect();const existing=state.invoices.find(i=>i.id===editing);if(asDraft&&existing&&existing.stage!=='draft'){message('This document is already saved. Use Save changes to update it.',true);return false;} if(!asDraft&&!validateInvoice(doc))return false;
+ if(asDraft){if(!doc.number||doc.number.length>60||!doc.lines.length){if(!quiet)message('Enter a document number and at least one line.',true);return false;} if(state.invoices.some(i=>i.id!==editing&&i.number.toLowerCase()===doc.number.toLowerCase())){if(quiet){rememberDraft();return false;}message('That document number is already in use.',true);return false;}}
+ doc.id=editing??uid();doc.stage=asDraft?'draft':'issued';const next={...state,invoices:existing?state.invoices.map(i=>i.id===doc.id?doc:i):[...state.invoices,doc]};lastRetry=()=>saveDocument(asDraft);
+ if(await persist(next)){editing=doc.id;baseline=fingerprint();clearRecovery();updateEditorKind();renderPaper();if(!quiet)message(doc.number+(asDraft?' saved as a cloud draft.':' saved.'));return true;}rememberDraft();return false;}
+function loadDocument(i){clearRecovery();editing=i.id;draftSeller={...i.seller};$('documentKind').value=kindOf(i);putFields(invoiceFields,i);if(!i.title)$('title').value=documentTitle(kindOf(i));activeCustomer='';lineItems=i.lines?.length?i.lines.map(l=>({...l})):[emptyLine(state.settings.defaultRate)];renderLines();renderCustomers();renderProductOptions();renderPaper();baseline=fingerprint();updateEditorKind();}
+function documentRows(items,{actions=true}={}){if(!items.length)return '<p class="empty">No documents to display.</p>';return '<table><thead><tr><th>Document</th><th>Customer</th><th>Due</th><th class="money">Total</th><th class="money">Balance</th><th>Status</th>'+(actions?'<th>Actions</th>':'')+'</tr></thead><tbody>'+items.map(i=>{const t=totals(i),kind=kindOf(i),status=invoiceStatus(i,t),balance=isIssuedInvoice(i)?money(t.balance,i.currency):'—';return `<tr><td data-label="Document"><strong>${esc(i.number)}</strong><br><small>${esc(documentTitle(kind))}</small></td><td data-label="Customer">${esc(i.customerName||'Not entered')}</td><td data-label="Due">${esc(i.due||'—')}</td><td data-label="Total" class="money">${esc(money(t.total,i.currency))}</td><td data-label="Balance" class="money">${esc(balance)}</td><td data-label="Status"><span class="chip ${status.includes('Overdue')?'danger':status==='Paid'?'success':''}">${esc(status)}</span></td>${actions?`<td><div class="actions record-actions"><button data-action="open" data-id="${esc(i.id)}">Open</button><button data-action="copy" data-id="${esc(i.id)}">Duplicate</button>${isIssuedInvoice(i)?`<button data-action="payment" data-id="${esc(i.id)}">Payment</button>${i.customerEmail&&t.balance>0&&i.due<localDate()?`<button data-action="reminder" data-id="${esc(i.id)}">Reminder</button>`:''}<button data-action="credit" data-id="${esc(i.id)}">Credit note</button>`:''}${kind==='quote'&&i.stage!=='draft'?`<button data-action="convert" data-id="${esc(i.id)}">Convert to invoice</button>`:''}</div></td>`:''}</tr>`;}).join('')+'</tbody></table>';}
+function renderDocumentRecords(){let items=[...state.invoices].reverse();const term=$('invoiceSearch').value.trim().toLowerCase(), filter=$('invoiceFilter').value;if(term)items=items.filter(i=>[i.number,i.customerName,i.customerEmail].some(v=>String(v||'').toLowerCase().includes(term)));if(filter!=='all')items=items.filter(i=>filter==='draft'?i.stage==='draft':filter==='invoice'?kindOf(i)==='invoice'&&i.stage!=='draft':filter==='quote'||filter==='credit'?kindOf(i)===filter:filter==='outstanding'?isIssuedInvoice(i)&&totals(i).balance>0:filter==='overdue'?isIssuedInvoice(i)&&totals(i).balance>0&&i.due<localDate():isIssuedInvoice(i)&&totals(i).balance===0);$('invoiceList').innerHTML=documentRows(items);}
+$('invoiceSearch').oninput=renderDocumentRecords;$('invoiceFilter').onchange=renderDocumentRecords;
+function handleRecordAction(action,id){const i=state.invoices.find(x=>x.id===id);if(!i)return;if(action==='payment'){if(!isIssuedInvoice(i))return;show('records');paymentInvoice=i.id;openPayments(i);return;}if(action==='reminder'){if(isIssuedInvoice(i)&&totals(i).balance>0)emailFor(i,true);return;}if(fingerprint()!==baseline&&!confirm('Discard your unsaved document changes?'))return;clearRecovery();if(action==='open'){loadDocument(i);}else{const kind=action==='convert'?'invoice':action==='credit'?'credit':kindOf(i);resetInvoice(kind);const keep=readFields(['number','issued','due']);putFields(invoiceFields,{...i,...keep,title:documentTitle(kind),creditRef:kind==='credit'?(action==='credit'?i.number:i.creditRef):'',repeatInterval:'',repeatNext:''});lineItems=i.lines.map(l=>({...l}));renderLines();renderCustomers();renderPaper();updateEditorKind();markDirty();}show('compose');message(action==='convert'?'Quote copied to a new invoice draft.':action==='credit'?'New credit note drafted. Review the credited quantities and amounts.':action==='copy'?'Document duplicated as a new draft.':'');}
+function emailFor(i,reminder=false){if(!i.customerEmail){message('Enter a customer email address first.',true);return;}const t=totals(i);const subject=reminder?'Payment reminder: '+i.number:documentTitle(kindOf(i))+' '+i.number;const body=reminder?`Hi ${i.customerName},\n\nA friendly reminder that ${i.number} was due on ${i.due}. The outstanding balance is ${money(t.balance,i.currency)}.\n\n${i.notes||''}\n\nThank you,\n${i.seller?.businessName||state.settings.businessName}`:`Hi ${i.customerName},\n\nPlease find the details for ${i.number}.\nTotal: ${money(t.total,i.currency)}\n${kindOf(i)==='quote'?'Valid until':'Due'}: ${i.due}\n\n${i.notes||''}\n\nThank you,\n${i.seller?.businessName||state.settings.businessName}`;location.href='mailto:'+encodeURIComponent(i.customerEmail)+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);message('Email draft opened in your mail app. Review it and attach your saved PDF if needed.');}
+$('emailDocument').onclick=()=>emailFor(collect());
+const currencyFor=()=>[...new Set([state.settings.defaultCurrency||'NZD',...state.invoices.map(i=>i.currency).filter(Boolean)])].sort();
+function setupCurrency(id){const el=$(id),keep=el.value;el.innerHTML=currencyFor().map(c=>`<option>${esc(c)}</option>`).join('');el.value=currencyFor().includes(keep)?keep:state.settings.defaultCurrency;}
+function metricsMarkup(items){return items.map(([label,value,detail])=>`<div class="metric card"><span class="muted">${esc(label)}</span><strong>${esc(value)}</strong>${detail?`<small>${esc(detail)}</small>`:''}</div>`).join('');}
+function periodStart(){return localDate().slice(0,7)+'-01';}
+function renderDashboard(){setupCurrency('dashboardCurrency');const c=$('dashboardCurrency').value||state.settings.defaultCurrency,currencyInvoices=state.invoices.filter(i=>isIssuedInvoice(i)&&i.currency===c),today=localDate();let outstanding=0,overdue=0,received=0,overdueCount=0;for(const i of currencyInvoices){const t=totals(i);outstanding+=Math.max(0,t.balance);if(i.due<today&&t.balance>0){overdue+=t.balance;overdueCount++;}received+=(i.payments??[]).filter(p=>p.date>=periodStart()&&p.date<=today).reduce((n,p)=>n+p.amount,0);}$('dashboardMetrics').innerHTML=metricsMarkup([['Outstanding',money(outstanding,c),'Open invoice balances'],['Overdue',money(overdue,c),overdueCount+' overdue invoice'+(overdueCount===1?'':'s')],['Paid this month',money(received,c),'Payments received'],['Draft documents',String(state.invoices.filter(i=>i.stage==='draft').length),'All currencies']]);const recent=[...state.invoices].reverse().slice(0,5);$('recentList').innerHTML=recent.length?recent.map(i=>`<div class="simple-row"><div><strong>${esc(i.customerName||'Draft customer')}</strong><small>${esc(i.number)} · ${esc(invoiceStatus(i,totals(i)))}</small></div><span>${esc(money(totals(i).total,i.currency))}</span><button data-action="open" data-id="${esc(i.id)}">Open</button></div>`).join(''):'<div class="empty">Your first invoice will appear here. <button data-new="invoice">Create invoice</button></div>';const due=state.invoices.filter(i=>isIssuedInvoice(i)&&totals(i).balance>0&&i.due<today),rec=dueRecurring(),refunds=state.invoices.filter(i=>isIssuedInvoice(i)&&totals(i).balance<0);$('attentionList').innerHTML=(due.length?due.slice(0,5).map(i=>`<div class="simple-row"><div><strong>${esc(i.customerName)}</strong><small>${esc(i.number)} · overdue ${esc(i.due)}</small></div><span>${esc(money(totals(i).balance,i.currency))}</span><button data-action="${i.customerEmail?'reminder':'open'}" data-id="${esc(i.id)}">${i.customerEmail?'Reminder':'Open'}</button></div>`).join(''):'<p class="empty">No overdue invoice balances.</p>')+(refunds.length?`<p class="attention">${refunds.length} invoice${refunds.length===1?' has':'s have'} a credit / refund due. Review before refunding outside the app.</p>`:'')+(rec.length?`<p class="attention">${rec.length} recurring draft${rec.length===1?' is':'s are'} due for generation.</p>`:'');$('runRecurring').hidden=!rec.length;renderSetup();}
+$('dashboardCurrency').onchange=renderDashboard;$('recentList').onclick=$('attentionList').onclick=e=>{const b=e.target.closest('[data-action],[data-new]');if(!b)return;if(b.dataset.new)newInvoice(b.dataset.new);else handleRecordAction(b.dataset.action,b.dataset.id);};
+function renderSetup(){const s=state.settings;const steps=[['Business details',Boolean(s.businessName&&s.businessCountry),'Add your business information','settings'],['Logo & style',Boolean(s.logo),'Upload a logo or choose a template','settings'],['Customer',state.customers.length>0,'Save a customer for easy repeat billing','customers'],['First document',state.invoices.some(i=>i.stage!=='draft'),'Create and save an invoice','compose']];const count=steps.filter(x=>x[1]).length;$('setupCard').hidden=Boolean(s.setupDismissed)||count===4;$('setupProgress').textContent=count+' of 4 complete';$('setupSteps').innerHTML=steps.map(([title,done,detail,tab])=>`<button class="setup-step" data-go="${tab}"><span class="step-mark">${done?'✓':'○'}</span><span><strong>${title}</strong><small>${detail}</small></span></button>`).join('')+'<button id="dismissSetup" class="text-button">Skip setup for now</button>';const b=$('dismissSetup');if(b)b.onclick=async()=>{lastRetry=()=>b.click();if(await persist({...state,settings:{...state.settings,setupDismissed:true}}))message('Setup checklist dismissed. You can still update everything in Settings.');};}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)show(b.dataset.go);});
+function renderCustomerDirectory(){const term=$('customerSearch').value.toLowerCase();const items=state.customers.filter(c=>[c.customerName,c.customerEmail,c.customerAddress].some(v=>String(v||'').toLowerCase().includes(term)));$('customerDirectory').innerHTML=items.length?items.map(c=>`<div class="simple-row"><div><strong>${esc(c.customerName)}</strong><small>${esc(c.customerEmail||'No email')} ${c.customerCountry?' · '+esc(region(c.customerCountry)):''}</small></div><div class="actions"><button data-customer-edit="${esc(c.id)}">Edit</button><button data-customer-bill="${esc(c.id)}">Invoice</button></div></div>`).join(''):'<p class="empty">No matching customers.</p>';}
+$('dirCountry').innerHTML=countryOptions;
+function editDirectory(c){directoryEditing=c?.id??null;$('directoryHeading').textContent=c?'Edit customer':'Add customer';$('dirName').value=c?.customerName??'';$('dirEmail').value=c?.customerEmail??'';$('dirCountry').value=c?.customerCountry??state.settings.businessCountry;$('dirTax').value=c?.customerTax??'';$('dirAddress').value=c?.customerAddress??'';$('directoryForm').hidden=false;$('dirName').focus();}
+$('customerNew').onclick=()=>editDirectory(null);$('customerSearch').oninput=renderCustomerDirectory;$('directoryCancel').onclick=()=>{$('directoryForm').hidden=true;};$('customerDirectory').onclick=e=>{const b=e.target.closest('[data-customer-edit],[data-customer-bill]');if(!b)return;const c=state.customers.find(c=>c.id===(b.dataset.customerEdit||b.dataset.customerBill));if(!c)return;if(b.dataset.customerEdit)editDirectory(c);else{if(fingerprint()!==baseline&&!confirm('Discard unsaved document edits?'))return;clearRecovery();resetInvoice();activeCustomer=c.id;putFields(customerFields,c);renderCustomers();renderPaper();show('compose');markDirty();}};
+$('directoryForm').onsubmit=async e=>{e.preventDefault();const c={id:directoryEditing??uid(),customerName:$('dirName').value.trim(),customerEmail:$('dirEmail').value.trim(),customerCountry:$('dirCountry').value,customerTax:$('dirTax').value.trim(),customerAddress:$('dirAddress').value.trim()};if(!c.customerName)return;lastRetry=()=>$('directoryForm').requestSubmit();if(await persist({...state,customers:directoryEditing?state.customers.map(x=>x.id===c.id?c:x):[...state.customers,c]})){$('directoryForm').hidden=true;renderCustomers();message('Customer saved.');}};
+function renderProducts(){const term=$('productSearch').value.toLowerCase();const items=productItems().filter(p=>String(p.description).toLowerCase().includes(term));$('productDirectory').innerHTML=items.length?items.map(p=>`<div class="simple-row"><div><strong>${esc(p.description)}</strong><small>${esc(p.currency)} ${esc(p.price)} · ${esc(p.treatment)} ${esc(p.rate)}%</small></div><button data-product-edit="${esc(p.id)}">Edit</button><button data-product-remove="${esc(p.id)}">Remove</button></div>`).join(''):'<p class="empty">Save your frequently used services and products here.</p>';renderProductOptions();}
+function editProduct(p){productEditing=p?.id??null;$('productHeading').textContent=p?'Edit product or service':'Add product or service';$('productDescription').value=p?.description??'';$('productPrice').value=p?.price??'0';$('productCurrency').value=p?.currency??state.settings.defaultCurrency;$('productRate').value=p?.rate??state.settings.defaultRate;$('productTreatment').value=p?.treatment??'Taxable';$('productForm').hidden=false;$('productDescription').focus();}
+$('productNew').onclick=()=>editProduct(null);$('productSearch').oninput=renderProducts;$('productCancel').onclick=()=>{$('productForm').hidden=true;};$('productDirectory').onclick=async e=>{const b=e.target.closest('[data-product-edit],[data-product-remove]');if(!b)return;const p=productItems().find(x=>x.id===(b.dataset.productEdit||b.dataset.productRemove));if(!p)return;if(b.dataset.productEdit)editProduct(p);else if(confirm('Remove this saved product? Existing documents will not change.')){lastRetry=null;if(await persist({...state,settings:{...state.settings,products:productItems().filter(x=>x.id!==p.id)}})){renderProducts();message('Product removed.');}}};
+$('productForm').onsubmit=async e=>{e.preventDefault();const p={id:productEditing??uid(),description:$('productDescription').value.trim(),price:$('productPrice').value,currency:$('productCurrency').value.toUpperCase(),rate:$('productRate').value,treatment:$('productTreatment').value};if(!p.description)return;lastRetry=()=>$('productForm').requestSubmit();const next=productEditing?productItems().map(x=>x.id===p.id?p:x):[...productItems(),p];if(await persist({...state,settings:{...state.settings,products:next}})){$('productForm').hidden=true;renderProducts();message('Product saved.');}};
+function renderProductOptions(){const sel=$('invoiceProduct'),value=sel.value;sel.innerHTML='<option value="">Choose a saved item</option>'+productItems().map(p=>`<option value="${esc(p.id)}">${esc(p.description)} · ${esc(p.currency)} ${esc(p.price)}</option>`).join('');if(productItems().some(p=>p.id===value))sel.value=value;}
+$('insertProduct').onclick=()=>{const p=productItems().find(x=>x.id===$('invoiceProduct').value);if(!p){message('Choose a saved product first.',true);return;}if(p.currency!==$('currency').value.toUpperCase()){message('This product is priced in '+p.currency+'. Change the invoice currency or enter a converted price manually.',true);return;}const item={description:p.description,quantity:'1',price:p.price,rate:p.rate,treatment:p.treatment};if(lineItems.length===1&&!lineItems[0].description.trim()&&Number(lineItems[0].price)===0)lineItems=[item];else lineItems.push(item);renderLines();renderPaper();markDirty();};
+function settingsDraftKey(){return readyAccount?'zero-issues-settings-v2:'+readyAccount:null;}
+function settingsDraftExists(){try{return Boolean(settingsDraftKey()&&sessionStorage.getItem(settingsDraftKey()));}catch{return false;}}
+function clearSettingsDraft(){try{if(settingsDraftKey())sessionStorage.removeItem(settingsDraftKey());}catch{}}
+function rememberSettingsDraft(){const key=settingsDraftKey();if(!key)return;const values=readFields(settingsFields);const changed=settingsFields.some(k=>String(values[k])!==String(state.settings[k]??''))||pendingLogo!==(state.settings.logo||'');try{if(changed){sessionStorage.setItem(key,JSON.stringify({values,logo:pendingLogo}));setSaveIndicator('Unsaved settings');}else sessionStorage.removeItem(key);}catch{setSaveIndicator('Unsaved settings');}}
+function restoreSettingsDraft(){putFields(settingsFields,state.settings);pendingLogo=state.settings.logo||'';try{const raw=sessionStorage.getItem(settingsDraftKey());if(raw){const saved=JSON.parse(raw);putFields(settingsFields,{...state.settings,...saved.values});pendingLogo=safeLogo(saved.logo)?saved.logo:'';setSaveIndicator('Recovered unsaved settings');}}catch{}}
+$('settingsForm').addEventListener('input',rememberSettingsDraft);$('settingsForm').addEventListener('change',rememberSettingsDraft);
+function renderLogo(){const show=safeLogo(pendingLogo);$('logoPreview').hidden=!show;$('removeLogo').hidden=!show;$('logoPreview').innerHTML=show?`<img alt="Business logo preview" src="${esc(pendingLogo)}">`:'';}
+$('logoFile').onchange=async()=>{const file=$('logoFile').files[0];if(!file)return;if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>200000){message('Choose a PNG, JPEG or WebP logo smaller than 200 KB.',true);$('logoFile').value='';return;}try{const reader=new FileReader();const data=await new Promise((res,rej)=>{reader.onload=()=>res(reader.result);reader.onerror=rej;reader.readAsDataURL(file);});if(!safeLogo(data))throw Error();pendingLogo=data;renderLogo();rememberSettingsDraft();message('Logo ready. Save business settings to apply it.');}catch{message('Could not read that logo.',true);}};$('removeLogo').onclick=()=>{pendingLogo='';$('logoFile').value='';renderLogo();rememberSettingsDraft();message('Logo removed from the form. Save settings to apply.');};
+$('theme').onchange=()=>{document.documentElement.dataset.theme=$('theme').value==='dark'||$('theme').value==='system'&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';};
+function renderPaymentsOverview(){let payments=[];for(const i of state.invoices.filter(isIssuedInvoice))for(const p of i.payments??[])payments.push({i,p});payments.sort((a,b)=>b.p.date.localeCompare(a.p.date));$('paymentOverview').innerHTML=payments.length?'<div class="scroll"><table><thead><tr><th>Date</th><th>Invoice</th><th>Customer</th><th>Amount</th><th>Reference</th><th></th></tr></thead><tbody>'+payments.map(({i,p})=>`<tr><td>${esc(p.date)}</td><td>${esc(i.number)}</td><td>${esc(i.customerName)}</td><td>${esc(money(p.amount,i.currency))}</td><td>${esc(p.reference)}</td><td><button data-action="payment" data-id="${esc(i.id)}">Manage</button></td></tr>`).join('')+'</tbody></table></div>':'<p class="empty">No payments recorded yet.</p>';}
+$('paymentOverview').onclick=e=>{const b=e.target.closest('[data-action]');if(b)handleRecordAction(b.dataset.action,b.dataset.id);};
+function reportData(){const c=$('reportCurrency').value||state.settings.defaultCurrency,from=$('reportFrom').value,to=$('reportTo').value;if(!from||!to||from>to)return null;const signed=state.invoices.filter(i=>i.stage!=='draft'&&['invoice','credit'].includes(kindOf(i))&&i.currency===c&&i.issued>=from&&i.issued<=to);let net=0,tax=0,gross=0,received=0;const labels={};for(const i of signed){const t=totals(i),sign=kindOf(i)==='credit'?-1:1;net+=t.net*sign;tax+=t.tax*sign;gross+=t.total*sign;const key=i.taxLabel||'Tax';labels[key]=(labels[key]||0)+t.tax*sign;}for(const i of state.invoices.filter(i=>isIssuedInvoice(i)&&i.currency===c))received+=(i.payments??[]).filter(p=>p.date>=from&&p.date<=to).reduce((n,p)=>n+p.amount,0);return {c,from,to,net,tax,gross,received,labels,signed};}
+function renderReports(){setupCurrency('reportCurrency');if(!$('reportFrom').value)$('reportFrom').value=periodStart();if(!$('reportTo').value)$('reportTo').value=localDate();const r=reportData();if(!r){$('reportMetrics').innerHTML='';$('reportTax').textContent='Choose a valid date range.';return;}$('reportMetrics').innerHTML=metricsMarkup([['Net invoiced',money(r.net,r.c),'After credit notes'],['Tax on documents',money(r.tax,r.c),'Not a tax return'],['Gross invoiced',money(r.gross,r.c),'After credit notes'],['Payments received',money(r.received,r.c),'Payment-date basis']]);$('reportTax').innerHTML=Object.entries(r.labels).map(([k,v])=>`<div class="simple-row"><strong>${esc(k)}</strong><span>${esc(money(v,r.c))}</span></div>`).join('')||'<p class="empty">No invoice or credit note tax in this period.</p>';}
+for(const id of ['reportFrom','reportTo','reportCurrency'])$(id).onchange=renderReports;
+$('reportExport').onclick=()=>{const r=reportData();if(!r){message('Choose a valid date range.',true);return;}const cell=v=>'"'+(/^[\s]*[=+\-@\t\r]/.test(String(v))?"'":"")+String(v).replace(/"/g,'""')+'"';const f=factor(r.c);const rows=[['Period from','Period to','Currency','Net invoiced','Tax','Gross invoiced','Payments received'],[r.from,r.to,r.c,r.net/f,r.tax/f,r.gross/f,r.received/f],[],['Document','Type','Customer','Issue date','Net','Tax','Gross']];for(const i of r.signed){const sign=kindOf(i)==='credit'?-1:1,t=totals(i);rows.push([i.number,documentTitle(kindOf(i)),i.customerName,i.issued,t.net*sign/f,t.tax*sign/f,t.total*sign/f]);}download('Zero_Issues_Report_'+r.from+'_'+r.to+'.csv',rows.map(x=>x.map(cell).join(',')).join('\r\n'),'text/csv');};
+function advanceDate(date,interval,count){const [y,m,d]=date.split('-').map(Number);if(!y||!m||!d)return '';if(interval==='monthly'){const target=new Date(Date.UTC(y,m-1+count,1));const last=new Date(Date.UTC(target.getUTCFullYear(),target.getUTCMonth()+1,0)).getUTCDate();target.setUTCDate(Math.min(d,last));return target.toISOString().slice(0,10);}const target=new Date(Date.UTC(y,m-1,d+count*(interval==='weekly'?7:14)));return target.toISOString().slice(0,10);}
+function dueRecurring(){const due=[];for(const i of state.invoices.filter(isIssuedInvoice)){if(!['weekly','fortnightly','monthly'].includes(i.repeatInterval)||!/^\d{4}-\d{2}-\d{2}$/.test(i.repeatNext||''))continue;for(let n=0;n<600;n++){const date=advanceDate(i.repeatNext,i.repeatInterval,n);if(date>localDate()||!date)break;if(!state.invoices.some(x=>x.recurringSource===i.id&&x.recurringDate===date))due.push({source:i,date});if(due.length>=24)return due;}}return due;}
+async function recurringId(source,date){const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(source+':'+date))).slice(0,16);hash[6]=(hash[6]&15)|80;hash[8]=(hash[8]&63)|128;const h=Array.from(hash,b=>b.toString(16).padStart(2,'0')).join('');return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20);}
+async function generateRecurring(){if(recurrenceRunning||busy||!readyAccount)return;recurrenceRunning=true;try{let made=0;const initial=dueRecurring();for(const {source,date} of initial){if(!readyAccount)break;const id=await recurringId(source.id,date);if(state.invoices.some(x=>x.id===id))continue;const term=Math.max(0,Math.min(365,Math.round((Date.parse(source.due)-Date.parse(source.issued))/86400000)||0));const due=new Date(Date.parse(date)+term*86400000).toISOString().slice(0,10);const doc={...source,id,number:nextNumber('invoice'),issued:date,due,payments:[],stage:'draft',repeatInterval:'',repeatNext:'',recurringSource:source.id,recurringDate:date};if(!await persist({...state,invoices:[...state.invoices,doc]}))break;made++;}if(made)message(`${made} recurring invoice draft${made===1?'':'s'} generated. Review before sending.`);}catch{message('Could not generate recurring drafts. Try again when connected.',true);}finally{recurrenceRunning=false;renderDashboard();}}
+$('runRecurring').onclick=generateRecurring;
+function refreshCurrentView(){if(!readyAccount)return;if(currentTab==='dashboard')renderDashboard();else if(currentTab==='records')renderDocumentRecords();else if(currentTab==='customers')renderCustomerDirectory();else if(currentTab==='products')renderProducts();else if(currentTab==='payments')renderPaymentsOverview();else if(currentTab==='reports')renderReports();}
+// Record retries for original settings/customer/payment handlers without retrying a stale data snapshot.
+$('settingsForm').addEventListener('submit',()=>lastRetry=()=>$('settingsForm').requestSubmit());$('saveCustomer').addEventListener('click',()=>lastRetry=()=>$('saveCustomer').click());$('paymentForm').addEventListener('submit',()=>lastRetry=()=>$('paymentForm').requestSubmit());
+
 resetInvoice();
 startAuth();
 window.addEventListener('beforeunload',event=>{
-  if(readyAccount&&fingerprint()!==baseline) { event.preventDefault(); event.returnValue=''; }
+  if(readyAccount&&currentTab==='settings')rememberSettingsDraft();
+  if(readyAccount&&fingerprint()!==baseline) { rememberDraft(); if(!recoveryAvailable){event.preventDefault();event.returnValue='';} }
 });
 </script>
 </html>
+
