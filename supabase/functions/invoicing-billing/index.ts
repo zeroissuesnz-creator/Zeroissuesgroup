@@ -3,7 +3,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 const appUrl = "https://zeroissues.co.nz/invoicing/";
 const headers = {
   "Access-Control-Allow-Origin": new URL(appUrl).origin,
-  "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info, x-retry-count",
+  "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info, x-retry-count, traceparent, tracestate, baggage",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
   "Content-Type": "application/json",
 };
@@ -16,6 +16,26 @@ function env(name: string) {
   const value = Deno.env.get(name);
   if (!value) throw new Error(`Missing configuration: ${name}`);
   return value;
+}
+
+function adminKey(): string {
+  const keys = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") || "{}");
+  return keys.default || env("SUPABASE_SERVICE_ROLE_KEY");
+}
+
+async function verifyCheckoutPrice(price: string) {
+  const result = await stripe<{
+    active: boolean;
+    livemode: boolean;
+    currency: string;
+    unit_amount: number;
+    recurring: { interval: string; interval_count: number; usage_type: string } | null;
+  }>(`prices/${encodeURIComponent(price)}`);
+  if (!result.active || !result.livemode || result.currency !== "nzd" ||
+      result.unit_amount !== 499 || result.recurring?.interval !== "month" ||
+      result.recurring.interval_count !== 1 || result.recurring.usage_type !== "licensed") {
+    throw new Error("The billing price must be an active live NZD 4.99 monthly price");
+  }
 }
 
 async function stripe<T>(
@@ -52,7 +72,7 @@ Deno.serve(async (request) => {
     const token = request.headers.get("Authorization")?.match(/^Bearer (.+)$/i)?.[1];
     if (!token) return reply({ error: "Sign in again to continue" }, 401);
 
-    const supabase = createClient(env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY"), {
+    const supabase = createClient(env("SUPABASE_URL"), adminKey(), {
       auth: { persistSession: false, autoRefreshToken: false },
     });
     const { data: { user }, error: authError } = await supabase.auth.getUser(token);
@@ -64,7 +84,6 @@ Deno.serve(async (request) => {
       return reply({ error: "Unknown billing action" }, 400);
     }
 
-    const price = env("STRIPE_PRICE_ID");
     const lookup = await supabase
       .from("invoicing_stripe_access")
       .select("stripe_customer_id")
@@ -73,6 +92,10 @@ Deno.serve(async (request) => {
     if (lookup.error) throw new Error(lookup.error.message);
 
     let customer = lookup.data?.stripe_customer_id;
+    if (!customer && action !== "checkout") return reply({ active: false, canManage: false });
+    const price = Deno.env.get("STRIPE_PRICE_ID") || env("STRIPE_INVOICING_PRICE_ID");
+    if (action === "checkout") await verifyCheckoutPrice(price);
+
     if (!customer && action === "checkout") {
       const created = await stripe<{ id: string }>("customers", {
         "metadata[supabase_user_id]": user.id,
@@ -90,13 +113,16 @@ Deno.serve(async (request) => {
     const params = new URLSearchParams({
       customer,
       price,
-      status: "active",
-      limit: "1",
+      status: "all",
+      limit: "100",
     });
-    const subscriptions = await stripe<{ data: { id: string }[] }>(
+    const subscriptions = await stripe<{ data: { status: string }[]; has_more: boolean }>(
       `subscriptions?${params}`,
     );
-    const active = subscriptions.data.length > 0;
+    const active = subscriptions.data.some(({ status }) => status === "active" || status === "trialing");
+    const canManage = active || subscriptions.has_more || subscriptions.data.some(({ status }) =>
+      ["incomplete", "past_due", "unpaid", "paused"].includes(status)
+    );
     const access = await supabase.from("invoicing_stripe_access").update({
       access_until: active ? new Date(Date.now() + 5 * 60_000).toISOString() : null,
     }).eq("user_id", user.id);
@@ -109,7 +135,7 @@ Deno.serve(async (request) => {
       });
       return reply({ url: session.url });
     }
-    if (action === "status" || active) return reply({ active, canManage: active });
+    if (action === "status" || canManage) return reply({ active, canManage });
 
     // Reuse an open Checkout session so a retry can resume the same checkout.
     const openParams = new URLSearchParams({ customer, status: "open", limit: "100" });
