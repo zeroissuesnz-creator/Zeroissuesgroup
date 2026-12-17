@@ -30,9 +30,24 @@
 <p class="hero-price"><strong>NZ$4.99</strong> / month</p>
 <h2>Professional invoices. Without the accounting headache.</h2><p>Unlimited invoices and customers, saved products, quotes, payment tracking and secure cloud storage.</p>
 <form id="signInForm">
-<label>Email address<input id="email" type="email" autocomplete="email" required></label>
-<p class="muted" style="margin-top:12px">Enter your email to sign up or sign in.</p>
-<button class="primary" id="sendLink" type="submit">Email me a sign-in link</button>
+  <div class="actions" role="group" aria-label="Account access">
+    <button id="ziSignIn" class="primary" type="button" aria-pressed="true">Sign in</button>
+    <button id="ziSignUp" type="button" aria-pressed="false">Create account</button>
+  </div>
+  <div id="ziEmailStep">
+    <label>Email address<input id="email" type="email" autocomplete="email" required></label>
+    <p class="muted" id="ziAuthHint" style="margin-top:12px">Use the email on your existing account. We’ll send you a one-time code.</p>
+    <button class="primary" id="sendLink" type="submit">Email me a sign-in code</button>
+  </div>
+  <div id="ziCodeStep" hidden>
+    <p id="ziCodeHint" class="muted">Open your email, copy the code and enter it here. No need to click the link.</p>
+    <label>Email code<input id="ziCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="18" aria-describedby="ziCodeHint" disabled required></label>
+    <div class="actions">
+      <button class="primary" id="ziVerify" type="submit">Sign in</button>
+      <button id="ziResend" type="button">Send a new code</button>
+      <button id="ziChangeEmail" type="button">Change email</button>
+    </div>
+  </div>
 </form>
 <div id="billingActions" class="actions" hidden>
 <button id="subscribe" class="primary">Subscribe for NZ$4.99/month</button>
@@ -267,6 +282,7 @@ async function signOut() {
     else authMessage('Could not sign out. Try again.');
     return;
   }
+  showEmailStep(false);
   authMessage('Signed out.');
   await loadAccount(null);
 }
@@ -277,27 +293,137 @@ $('retryLoad').onclick=async()=>{
   if(error) authMessage('Could not check your session. Reload and try again.');
   else await loadAccount(data.session);
 };
-$('signInForm').onsubmit=async event=>{
-  event.preventDefault();
-  const button=$('sendLink');
-  button.disabled=true;
+let ziAuthMode = 'sign-in';
+let ziPendingEmail = '';
+let ziAuthBusy = false;
+const ziPendingKey = 'zero-issues-invoicing-pending-code-v1';
+function clearPendingCode() { try { sessionStorage.removeItem(ziPendingKey); } catch {} }
+function rememberPendingCode(email) {
+  try { sessionStorage.setItem(ziPendingKey, JSON.stringify({email,mode:ziAuthMode,at:Date.now()})); } catch {}
+}
+function restorePendingCode() {
   try {
-    const redirect=new URL(location.pathname,location.origin).href;
-    const {error}=await client.auth.signInWithOtp({email:$('email').value.trim(),options:{emailRedirectTo:redirect,shouldCreateUser:true}});
-    if(error) authMessage('Could not send a sign-in link. Please try again in a minute.');
-    else authMessage('Check your email and open the link in this browser on the same device.');
+    const v = JSON.parse(sessionStorage.getItem(ziPendingKey) || 'null');
+    if (v?.email && ['sign-in','create'].includes(v.mode) && Date.now()-v.at >= 0 && Date.now()-v.at < 600000) {
+      chooseAuthMode(v.mode);
+      $('email').value = v.email;
+      showCodeStep(v.email);
+      lockAuth(false);
+      authMessage('Enter the code from your latest email.');
+    } else clearPendingCode();
+  } catch { clearPendingCode(); }
+}
+function showEmailStep(clearMessage = true) {
+  ziPendingEmail = '';
+  clearPendingCode();
+  $('ziCode').value = '';
+  $('ziCode').disabled = true;
+  $('ziCodeStep').hidden = true;
+  $('email').disabled = false;
+  $('ziEmailStep').hidden = false;
+  if (clearMessage) authMessage('');
+}
+function chooseAuthMode(mode) {
+  if (ziAuthBusy) return;
+  ziAuthMode = mode;
+  const creating = mode === 'create';
+  $('ziSignIn').setAttribute('aria-pressed', String(!creating));
+  $('ziSignUp').setAttribute('aria-pressed', String(creating));
+  $('ziSignIn').classList.toggle('primary', !creating);
+  $('ziSignUp').classList.toggle('primary', creating);
+  $('ziAuthHint').textContent = creating
+    ? 'Use the email you’d like on your account. We’ll send you a one-time code to confirm it.'
+    : 'Use the email on your existing account. We’ll send you a one-time code.';
+  $('sendLink').textContent = creating ? 'Email me a verification code' : 'Email me a sign-in code';
+  $('ziVerify').textContent = creating ? 'Confirm email and continue' : 'Sign in';
+  showEmailStep();
+  $('email').focus();
+}
+function lockAuth(locked) {
+  ziAuthBusy = locked;
+  for (const id of ['sendLink','ziVerify','ziResend','ziChangeEmail','ziSignIn','ziSignUp']) $(id).disabled = locked;
+  $('email').disabled = locked || Boolean(ziPendingEmail);
+  $('ziCode').disabled = locked || !ziPendingEmail;
+}
+function showCodeStep(email) {
+  ziPendingEmail = email;
+  $('ziEmailStep').hidden = true;
+  $('email').disabled = true;
+  $('ziCodeStep').hidden = false;
+  $('ziCode').value = '';
+}
+async function emailAuthCode(resend = false) {
+  if (ziAuthBusy || !client || account) return;
+  const email = resend ? ziPendingEmail : $('email').value.trim();
+  if (!email) return;
+  const creating = ziAuthMode === 'create';
+  lockAuth(true);
+  try {
+    const redirect = new URL(location.pathname, location.origin).href;
+    const {error} = await client.auth.signInWithOtp({
+      email, options:{emailRedirectTo:redirect,shouldCreateUser:creating}
+    });
+    if (error && !(!creating && ['otp_disabled','user_not_found','signup_disabled'].includes(error.code))) {
+      authMessage(error.status === 429 || error.code === 'over_email_send_rate_limit'
+        ? 'Wait a minute before requesting another code.'
+        : 'Could not send a code. Please try again shortly.');
+      return;
+    }
+    if (account) return;
+    showCodeStep(email);
+    rememberPendingCode(email);
+    authMessage(creating
+      ? 'Check your email for a code. Return here to enter it.'
+      : 'If this email has an account, a code will arrive. Enter the newest code here.');
   } catch { authMessage('Could not connect. Check your connection and try again.'); }
-  finally {button.disabled=false;}
+  finally {
+    lockAuth(false);
+    if (ziPendingEmail && !account) $('ziCode').focus();
+  }
+}
+async function verifyAuthCode() {
+  if (ziAuthBusy || !client || account || !ziPendingEmail) return;
+  const token = $('ziCode').value.trim().replace(/\s+/g, '');
+  if (!/^\d{6,10}$/.test(token)) {
+    authMessage('Enter the numbers from the newest email.');
+    $('ziCode').focus();
+    return;
+  }
+  lockAuth(true);
+  try {
+    const {data,error} = await client.auth.verifyOtp({email:ziPendingEmail,token,type:'email'});
+    if (error || !data?.session) {
+      authMessage(error?.status === 429 ? 'Too many attempts. Wait a minute and try again.'
+        : 'That code didn’t work. Use the newest email or send a new code.');
+      return;
+    }
+    showEmailStep(false);
+    await loadAccount(data.session);
+  } catch { authMessage('Could not connect. Check your connection and try again.'); }
+  finally {
+    $('ziCode').value = '';
+    lockAuth(false);
+  }
+}
+$('ziSignIn').onclick = () => chooseAuthMode('sign-in');
+$('ziSignUp').onclick = () => chooseAuthMode('create');
+$('ziChangeEmail').onclick = () => { if (!ziAuthBusy) { showEmailStep(); $('email').focus(); } };
+$('ziResend').onclick = () => emailAuthCode(true);
+$('signInForm').onsubmit = event => {
+  event.preventDefault();
+  if (ziPendingEmail) verifyAuthCode();
+  else emailAuthCode();
 };
 function startAuth() {
   if(!client) {
-    $('sendLink').disabled=true;
+    lockAuth(true);
     authMessage('The sign-in service could not load. Reload to retry.');
     return;
   }
   const callbackError=new URLSearchParams(location.search).get('error')??new URLSearchParams(location.hash.slice(1)).get('error');
-  if(callbackError) authMessage('This sign-in link is unavailable or expired. Request a fresh link on this device.');
-  client.auth.onAuthStateChange((event,session)=>setTimeout(()=>loadAccount(session),0));
+  if(callbackError) authMessage('This sign-in link is unavailable or expired. Request a new email code.');
+  if (!callbackError) restorePendingCode();
+  client.auth.onAuthStateChange((event,session)=>setTimeout(()=>{if(session&&ziPendingEmail)showEmailStep(false);return loadAccount(session);},0));
 }
 async function checkBilling(action) {
   const result=requireSuccess(await client.functions.invoke('invoicing-billing', {body:{action}}));
